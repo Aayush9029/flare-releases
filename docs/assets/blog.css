@@ -30,7 +30,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 108px; padding-block: 34
   margin: clamp(25px, 4vw, 54px) auto clamp(64px, 7vw, 90px);
 }
 .feature:hover { color: inherit }
-.feature img { width: 100%; height: auto; border-radius: 6% }
+.feature img { width: min(85%, 305px); height: auto; justify-self: center; border-radius: 6.3% / 4%; box-shadow: 0 13px 25px #15152020 }
 .meta, .time, .category, .byline { font-size: 15px; color: var(--gray); line-height: 1.5 }
 .meta, .category { font-weight: 550 }
 .feature h2, article h1 {
@@ -70,6 +70,14 @@ article h1 { font-size: clamp(38px, 5.1vw, 59px) }
 .body pre { padding: 17px 20px; background: #f5f6f8; border-radius: 15px; overflow: auto }
 .body pre code { background: none; padding: 0 }
 .body img { display: block; margin: 2.15em auto; width: min(100%, 510px); height: auto; aspect-ratio: auto 1; border-radius: 5% }
+.body img:is([src$="/app-context.webp"], [src$="/chat.webp"], [src$="/models.webp"], [src$="/effort.webp"], [src$="/tools.webp"], [src$="/hero.webp"], [src$="/controls.webp"], [src$="/remember.webp"]) {
+  width: min(100%, 380px);
+  border-radius: 6.3% / 4%;
+  box-shadow: 0 10px 26px -7px #17173140;
+}
+.body video[width="840"] { max-width: 380px }
+.body video[width="1520"] { width: 100%; border-radius: 2.6% / 3.2% }
+.body video { display: block; width: min(100%, 480px); height: auto; margin: 1.6em auto; border-radius: 22px }
 .body table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .89em; margin: 1.5em 0 }
 .body th, .body td { border-bottom: 1px solid var(--rule); padding: 12px 5px; text-align: right }
 .body th { font-weight: 600; color: #161618 }
