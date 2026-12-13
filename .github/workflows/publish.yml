@@ -1,0 +1,52 @@
+name: Publish signed Mac release
+
+on:
+  push:
+    branches: ["delivery/v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.deleted == false
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate and publish the disk image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#delivery/}"
+          [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$ ]]
+          version="${BASH_REMATCH[1]}"
+          build="${BASH_REMATCH[2]}"
+          file="Flare-$version.dmg"
+          codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "6Q29HJZ4AG"' "$file"
+          xcrun stapler validate "$file"
+          spctl --assess --type open --context context:primary-signature -vv "$file"
+          digest="$(shasum -a 256 "$file" | cut -d ' ' -f 1)"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            {
+              echo "[Download Flare $version for Mac](https://github.com/$GITHUB_REPOSITORY/releases/download/v$version%2B$build/$file) · macOS 26 or later · Apple silicon and Intel"
+              echo
+              echo "Drag Flare to Applications. Press **⇧⌘Space** to open a chat from any app."
+              echo
+              echo "[Features](https://aayush9029.github.io/flare-releases/#features) · [Guides](https://aayush9029.github.io/flare-releases/blog/)"
+              echo
+              echo "SHA-256  $digest"
+            } > "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" "$file" --repo "$GITHUB_REPOSITORY" --target main \
+              --title "Flare $version ($build)" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[0].digest')" = "sha256:$digest"
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
