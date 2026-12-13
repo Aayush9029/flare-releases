@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
+  <title>How to turn a pull request list into a review queue · Flare Blog</title>
+  <meta name="description" content="Ask Flare for a short review queue with author, pull request number and change counts. Open one change at a time and check the surrounding code.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to turn a pull request list into a review queue · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/">
+  <meta property="og:description" content="Ask Flare for a short review queue with author, pull request number and change counts. Open one change at a time and check the surrounding code.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/guides/pull-request-review-queue.webp">
+  <meta property="og:image:width" content="688">
+  <meta property="og:image:height" content="410">
+  <meta property="og:image:alt" content="Three sample pull requests with titles, authors, review numbers and line counts">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to turn a pull request list into a review queue","description":"Ask Flare for a short review queue with author, pull request number and change counts. Open one change at a time and check the surrounding code.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/","url":"https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/media/guides/pull-request-review-queue.webp","https://aayush9029.github.io/flare-releases/media/guides/swift-code-diff.webp"],"datePublished":"2026-12-13","articleSection":"Studio"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to turn a pull request list into a review queue","item":"https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Studio · 2 min read</div>
+      <h1>How to turn a pull request list into a review queue</h1>
+      <div class="lead"><p>Ask Flare for a short review queue with author, pull request number and change counts. Open one change at a time and check the surrounding code.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Three reviews are waiting. You have time for one before your next meeting. Start by asking which change another person needs, then look at how much of the change you can reasonably review.</p>
+<h2>Build the queue from current data</h2>
+<p>Connect an MCP server with access to the repository or paste a short list you’re allowed to share. Specify the repository and which requests count as ready for review.</p>
+<blockquote>
+<p>Show open pull requests waiting on my review. Skip drafts. Include the author, number, additions and deletions. Put requests blocking another change first. If you can’t see dependencies, leave that ordering to me.</p>
+</blockquote>
+<p><img src="../../media/guides/pull-request-review-queue.webp" alt="Three sample pull requests with titles, authors, review numbers and line counts" width="688" height="410" decoding="async" /></p>
+<p>The example puts a player change, a search change and a widget preview in the same view. A short patch to a shared component may need more checking than a longer change to a single screen. Ask for the affected files before picking a review.</p>
+<h2>Read a small diff in context</h2>
+<p><img src="../../media/guides/swift-code-diff.webp" alt="A Swift diff keeping spacing at 16, changing blur from 18 to 24 and adding a radius of 12" width="688" height="332" decoding="async" loading="lazy" /></p>
+<p>The unchanged spacing line tells you where you are. The red line removes a blur value. The green lines add a new blur value and radius. A useful follow-up is “Where is the new radius used, and which states can I compare before and after?”</p>
+<p>For a longer patch, open the full diff at the same revision. Check the <a href="../deployment-status-mcp/">build and test results</a> for that revision too. Expanding a line on a local card changes how much code you see. Approval and comments belong to separate repository actions.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/deployment-status-mcp/">
+    <span class="category">Studio</span>
+    <span class="title">How to show a deployment pipeline in an MCP reply</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/mcp-widget-form-actions/">
+    <span class="category">Studio</span>
+    <span class="title">How to connect an editable Flare form to an MCP tool</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/kanban-board-from-notes-mac/">
+    <span class="category">Studio</span>
+    <span class="title">How to turn meeting notes into a Kanban board on Mac</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

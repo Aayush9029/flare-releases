@@ -5,23 +5,25 @@
   <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
   <title>How to keep an AI chat in view on your Mac · Flare Blog</title>
-  <meta name="description" content="Press Shift–Command–Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.">
+  <meta name="description" content="Press ⇧⌘Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.">
   <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/">
   <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
   <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
   <meta property="og:title" content="How to keep an AI chat in view on your Mac · Flare Blog">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/">
-  <meta property="og:description" content="Press Shift–Command–Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.">
+  <meta property="og:description" content="Press ⇧⌘Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.">
   <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="840">
   <meta property="og:image:alt" content="Flare showing a flight from Toronto to Vancouver and the forecast at landing">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
   <link rel="stylesheet" href="/flare-releases/assets/blog.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to keep an AI chat in view on your Mac","description":"Press Shift–Command–Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/","url":"https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Mac guide"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to keep an AI chat in view on your Mac","description":"Press ⇧⌘Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/","url":"https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Mac guide"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to keep an AI chat in view on your Mac","item":"https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/"}]}]}</script>
 </head>
 <body>
   <header>
@@ -32,13 +34,14 @@
     <article>
       <div class="meta">Mac guide · 2 min read</div>
       <h1>How to keep an AI chat in view on your Mac</h1>
-      <p class="lead">Press Shift–Command–Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.</p>
+      <div class="lead"><p>Press <span class="keys" role="img" aria-label="Shift Command Space" title="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.</p>
+</div>
       <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
       <div class="body"><p>A floating chat is particularly useful when an answer has several steps. You can follow a suggestion in Photos, look at what changed, then ask about the result without juggling two windows. The key is being able to type in Photos while the instructions stay visible.</p>
 <h2>Set up the panel</h2>
 <ol>
 <li><a href="../../">Download Flare for Mac</a> and drag it to Applications. It requires macOS 26 or later. The app lives in the menu bar.</li>
-<li>Press <strong>Shift–Command–Space</strong>. With the panel active, press <strong>Command–comma</strong> and choose <strong>Providers</strong>.</li>
+<li>Press <span class="keys" role="img" aria-label="Shift Command Space" title="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span>. With the panel active, press <span class="keys" role="img" aria-label="Command Comma" title="Command Comma"><kbd>⌘</kbd><kbd>,</kbd></span> and choose <strong>Providers</strong>.</li>
 <li>Choose <strong>OpenAI</strong>, add an OpenAI API key and click <strong>Verify &amp; Save</strong>. Flare uses API keys for hosted services. OpenAI <a href="https://help.openai.com/en/articles/8156019-how-can-i-move-my-chatgpt-subscription-to-the-api">bills API use separately from ChatGPT</a>. You can also <a href="../local-ollama-mac/">connect a local model</a>.</li>
 <li>Close Settings. Open the model picker at the bottom of the chat and check the provider before sending your first question.</li>
 </ol>
@@ -50,9 +53,9 @@
 <p>Click the photo, try the adjustment, and look back at the response. The editor now receives your keystrokes. Flare remains visible even if you click the desktop or open its Settings window. Click the chat field to type a follow-up. For a question about the actual pixels, <a href="../screenshot-to-chat/">attach a small crop</a> first.</p>
 <h2>Which shortcut gets you back?</h2>
 <ul>
-<li><strong>Command–K</strong> searches saved chats. A word from the middle of an answer can be enough.</li>
-<li><strong>Escape</strong> closes the model picker, chat search or a reasoning summary. The panel stays up.</li>
-<li><strong>Shift–Command–Space</strong> toggles the entire panel. You can also choose <strong>Toggle Flare</strong> from the menu bar.</li>
+<li><span class="keys" role="img" aria-label="Command K" title="Command K"><kbd>⌘</kbd><kbd>K</kbd></span> searches saved chats. A word from the middle of an answer can be enough.</li>
+<li><span class="keys" role="img" aria-label="Escape" title="Escape"><kbd>Esc</kbd></span> closes the model picker, chat search or a reasoning summary. The panel stays up.</li>
+<li><span class="keys" role="img" aria-label="Shift Command Space" title="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> toggles the entire panel. You can also choose <strong>Toggle Flare</strong> from the menu bar.</li>
 </ul>
 <p>If the shortcut already does something on your Mac, open <strong>Settings → Shortcuts</strong> and record a different one for <strong>Toggle Flare</strong>. The shortcut for capturing a part of the screen is separate.</p>
 <p>During a screen capture, Flare steps out of the way so the screenshot can include the document underneath.</p>

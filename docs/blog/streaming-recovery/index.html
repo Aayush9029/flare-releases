@@ -5,23 +5,25 @@
   <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
   <title>What happens if an AI reply stops halfway? · Flare Blog</title>
-  <meta name="description" content="Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press Command–Return to send the next queued question.">
+  <meta name="description" content="Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press ⌘↩ to send the next queued question.">
   <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/streaming-recovery/">
   <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
   <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
   <meta property="og:title" content="What happens if an AI reply stops halfway? · Flare Blog">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/streaming-recovery/">
-  <meta property="og:description" content="Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press Command–Return to send the next queued question.">
-  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="840">
-  <meta property="og:image:alt" content="Flare showing a flight from Toronto to Vancouver and the forecast at landing">
+  <meta property="og:description" content="Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press ⌘↩ to send the next queued question.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/queue.webp">
+  <meta property="og:image:width" content="904">
+  <meta property="og:image:height" content="1232">
+  <meta property="og:image:alt" content="Three visible follow-ups in Flare’s four-message queue">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
   <link rel="stylesheet" href="/flare-releases/assets/blog.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What happens if an AI reply stops halfway?","description":"Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press Command–Return to send the next queued question.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/streaming-recovery/","url":"https://aayush9029.github.io/flare-releases/blog/streaming-recovery/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Mac guide"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"What happens if an AI reply stops halfway?","description":"Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press ⌘↩ to send the next queued question.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/streaming-recovery/","url":"https://aayush9029.github.io/flare-releases/blog/streaming-recovery/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/media/queue.webp"],"datePublished":"2026-12-12","articleSection":"Mac guide"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"What happens if an AI reply stops halfway?","item":"https://aayush9029.github.io/flare-releases/blog/streaming-recovery/"}]}]}</script>
 </head>
 <body>
   <header>
@@ -32,24 +34,25 @@
     <article>
       <div class="meta">Mac guide · 2 min read</div>
       <h1>What happens if an AI reply stops halfway?</h1>
-      <p class="lead">Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press Command–Return to send the next queued question.</p>
+      <div class="lead"><p>Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press <span class="keys" role="img" aria-label="Command Return" title="Command Return"><kbd>⌘</kbd><kbd>↩</kbd></span> to send the next queued question.</p>
+</div>
       <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
       <div class="body"><p>Imagine asking for a three-day itinerary and queuing “Which tickets should I buy?” The connection drops halfway through day two. An automatic follow-up could produce a convincing list that leaves out every ticket for the last day.</p>
 <p>Flare waits for the provider to signal that the reply finished. If the connection closes early, the chat shows the interrupted answer and your next question stays in the queue.</p>
-<p><img src="../../media/queue.webp" alt="Three visible follow-ups in Flare’s four-message queue" /></p>
+<p><img src="../../media/queue.webp" alt="Three visible follow-ups in Flare’s four-message queue" width="904" height="1232" decoding="async" /></p>
 <h2>How do I continue?</h2>
 <ol>
 <li>Read the last few lines. Check whether the answer ended in the middle of a sentence, table or code block.</li>
-<li>Press <strong>Command–U</strong> to inspect the queue. Use the arrow keys and <strong>Delete</strong> to remove a question that depends on missing information. <strong>Escape</strong> returns you to the message field.</li>
+<li>Press <span class="keys" role="img" aria-label="Command U" title="Command U"><kbd>⌘</kbd><kbd>U</kbd></span> to inspect the queue. Use the arrow keys and <span class="keys" role="img" aria-label="Delete" title="Delete"><kbd>⌫</kbd></span> to remove a question that depends on missing information. <span class="keys" role="img" aria-label="Escape" title="Escape"><kbd>Esc</kbd></span> returns you to the message field.</li>
 <li>If you still need the missing portion, type a specific request such as “Finish day two from the ferry ride, then give me day three.” Check the remaining queue before sending. A completed reply can start the next waiting message.</li>
-<li>If the existing answer is sufficient, use <strong>Command–Return</strong> to send the next waiting message directly.</li>
+<li>If the existing answer is sufficient, use <span class="keys" role="img" aria-label="Command Return" title="Command Return"><kbd>⌘</kbd><kbd>↩</kbd></span> to send the next waiting message directly.</li>
 </ol>
-<p><strong>Command–period</strong> also pauses the queue when you stop an answer yourself. If you have changed providers, check the original connection. Each queued question retains the provider and model you chose when you added it. Flare checks that the same credentials are available before sending.</p>
+<p><span class="keys" role="img" aria-label="Command Period" title="Command Period"><kbd>⌘</kbd><kbd>.</kbd></span> also pauses the queue when you stop an answer yourself. If you have changed providers, check the original connection. Each queued question retains the provider and model you chose when you added it. Flare checks that the same credentials are available before sending.</p>
 <h2>What about images?</h2>
 <p>Wait for an attached image to appear in the composer before sending. During an answer, a generated picture can arrive before the provider finishes the rest of the message. Flare checks the image data and saves a valid result once, even if the provider includes it again with the final answer.</p>
-<p>If the picture is there, open it with <strong>Shift–Command–O</strong> before asking for another one. Repeating a generation request can incur a second charge.</p>
+<p>If the picture is there, open it with <span class="keys" role="img" aria-label="Shift Command O" title="Shift Command O"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>O</kbd></span> before asking for another one. Repeating a generation request can incur a second charge.</p>
 <h2>Can I quit and resume the queue tomorrow?</h2>
-<p>Saved messages and their images remain in local history. Drafts and the waiting queue last only while Flare is running. Use <strong>Shift–Command–Space</strong> to hide the panel and keep the queue. Press the shortcut again when you want it back.</p>
+<p>Saved messages and their images remain in local history. Drafts and the waiting queue last only while Flare is running. Use <span class="keys" role="img" aria-label="Shift Command Space" title="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> to hide the panel and keep the queue. Press the shortcut again when you want it back.</p>
 </div>
     </article>
     <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/keyboard-shortcuts-mac/">

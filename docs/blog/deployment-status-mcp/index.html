@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
+  <title>How to show a deployment pipeline in an MCP reply · Flare Blog</title>
+  <meta name="description" content="Return a pipeline widget from your build server. Show completed stages, elapsed time and a short status so you can tell an upload from a verified deployment.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to show a deployment pipeline in an MCP reply · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/">
+  <meta property="og:description" content="Return a pipeline widget from your build server. Show completed stages, elapsed time and a short status so you can tell an upload from a verified deployment.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/guides/deployment-pipeline-stages.webp">
+  <meta property="og:image:width" content="688">
+  <meta property="og:image:height" content="366">
+  <meta property="og:image:alt" content="Build and Test completed in 48 and 50 seconds, with Deploy still uploading and Verify waiting">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to show a deployment pipeline in an MCP reply","description":"Return a pipeline widget from your build server. Show completed stages, elapsed time and a short status so you can tell an upload from a verified deployment.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/","url":"https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/media/guides/deployment-pipeline-stages.webp"],"datePublished":"2026-12-13","articleSection":"Studio"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to show a deployment pipeline in an MCP reply","item":"https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Studio · 2 min read</div>
+      <h1>How to show a deployment pipeline in an MCP reply</h1>
+      <div class="lead"><p>Return a pipeline widget from your build server. Show completed stages, elapsed time and a short status so you can tell an upload from a verified deployment.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>The build passed. The tests passed. Is the new site live? In this example, the upload is still running and the verification step hasn’t started. Two green checks answer only the first half of the question.</p>
+<p><img src="../../media/guides/deployment-pipeline-stages.webp" alt="Build and Test completed in 48 and 50 seconds, with Deploy still uploading and Verify waiting" width="688" height="366" decoding="async" /></p>
+<h2>What should the server return?</h2>
+<p>An MCP tool can put the card in <code>structuredContent.widget</code>. Give every stage a title, a short duration and a detail that says what actually happened. Mark completed stages with <code>checked</code>.</p>
+<pre><code class="language-json">{
+  &quot;structuredContent&quot;: {
+    &quot;widget&quot;: {
+      &quot;template&quot;: &quot;pipeline&quot;,
+      &quot;title&quot;: &quot;Deploy preview&quot;,
+      &quot;value&quot;: &quot;1m 48s&quot;,
+      &quot;subtitle&quot;: &quot;Uploading&quot;,
+      &quot;items&quot;: [
+        { &quot;title&quot;: &quot;Build&quot;, &quot;value&quot;: &quot;48s&quot;, &quot;checked&quot;: true, &quot;detail&quot;: &quot;Artifact ready&quot; },
+        { &quot;title&quot;: &quot;Test&quot;, &quot;value&quot;: &quot;50s&quot;, &quot;checked&quot;: true, &quot;detail&quot;: &quot;Tests passed&quot; },
+        { &quot;title&quot;: &quot;Deploy&quot;, &quot;value&quot;: &quot;10s&quot;, &quot;detail&quot;: &quot;Uploading&quot; },
+        { &quot;title&quot;: &quot;Verify&quot;, &quot;detail&quot;: &quot;Waiting for deploy&quot; }
+      ]
+    }
+  }
+}
+</code></pre>
+<p>In this example, click <strong>Test</strong> to see “Tests passed” or <strong>Verify</strong> to see “Waiting for deploy.” A status returned by a tool is a snapshot. Ask for the same run again to get a later reading.</p>
+<h2>How can I tell which build is live?</h2>
+<p>Have the tool compare the published revision with the revision the job built. Put the observed revision and URL in the final stage detail. Leave that stage incomplete if they differ. An HTTP success alone could come from the previous version.</p>
+<p>If you add a retry button, pass the run ID to a tool on the same server. Include the environment in the label. Enabled MCP tools can perform writes immediately, so <strong>Retry preview</strong> and <strong>Deploy production</strong> should be easy to distinguish.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/mcp-widget-form-actions/">
+    <span class="category">Studio</span>
+    <span class="title">How to connect an editable Flare form to an MCP tool</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/review-pull-requests-mac/">
+    <span class="category">Studio</span>
+    <span class="title">How to turn a pull request list into a review queue</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/range-chart-widget/">
+    <span class="category">Data</span>
+    <span class="title">How to show a range of values in a Flare widget</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

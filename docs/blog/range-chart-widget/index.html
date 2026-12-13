@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
+  <title>How to show a range of values in a Flare widget · Flare Blog</title>
+  <meta name="description" content="Use a range chart to show the low and high in each interval. Supply a title, unit and labels to turn the same layout into a response-time chart.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/range-chart-widget/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to show a range of values in a Flare widget · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/range-chart-widget/">
+  <meta property="og:description" content="Use a range chart to show the low and high in each interval. Supply a title, unit and labels to turn the same layout into a response-time chart.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/guides/range-chart-sample-values.webp">
+  <meta property="og:image:width" content="688">
+  <meta property="og:image:height" content="238">
+  <meta property="og:image:alt" content="A range chart with a heart icon, an 87 BPM sample reading and a row of vertical marks">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to show a range of values in a Flare widget","description":"Use a range chart to show the low and high in each interval. Supply a title, unit and labels to turn the same layout into a response-time chart.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/range-chart-widget/","url":"https://aayush9029.github.io/flare-releases/blog/range-chart-widget/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/media/guides/range-chart-sample-values.webp"],"datePublished":"2026-12-13","articleSection":"Data"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to show a range of values in a Flare widget","item":"https://aayush9029.github.io/flare-releases/blog/range-chart-widget/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Data · 2 min read</div>
+      <h1>How to show a range of values in a Flare widget</h1>
+      <div class="lead"><p>Use a range chart to show the low and high in each interval. Supply a title, unit and labels to turn the same layout into a response-time chart.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Averages hide short spikes. If a request took anywhere from 35 to 210 milliseconds in one minute, a single 70 ms figure loses both ends of that range. In Flare, the height of each mark can show that spread.</p>
+<p><img src="../../media/guides/range-chart-sample-values.webp" alt="A range chart with a heart icon, an 87 BPM sample reading and a row of vertical marks" width="688" height="238" decoding="async" /></p>
+<p>The example above uses a heart symbol and BPM. The title, symbol, color, main value, units and chart samples are separate inputs. You can reuse the same layout for a service dashboard.</p>
+<h2>What do I send to Flare?</h2>
+<p>Ask for a <code>range_chart</code> widget with the following data. Each row has a time label, a lower value in <code>low</code> and an upper value in <code>number</code>. The top-level value describes the most recent interval.</p>
+<pre><code class="language-json">{
+  &quot;template&quot;: &quot;range_chart&quot;,
+  &quot;title&quot;: &quot;Response time&quot;,
+  &quot;symbol&quot;: &quot;bolt.horizontal.fill&quot;,
+  &quot;color&quot;: &quot;#557BF4&quot;,
+  &quot;unit&quot;: &quot;ms&quot;,
+  &quot;value&quot;: &quot;39–52&quot;,
+  &quot;subtitle&quot;: &quot;Latest minute&quot;,
+  &quot;items&quot;: [
+    { &quot;title&quot;: &quot;10:00&quot;, &quot;low&quot;: 32, &quot;number&quot;: 48, &quot;value&quot;: &quot;32–48&quot; },
+    { &quot;title&quot;: &quot;10:01&quot;, &quot;low&quot;: 35, &quot;number&quot;: 210, &quot;value&quot;: &quot;35–210&quot; },
+    { &quot;title&quot;: &quot;10:02&quot;, &quot;low&quot;: 39, &quot;number&quot;: 52, &quot;value&quot;: &quot;39–52&quot; }
+  ]
+}
+</code></pre>
+<h2>Why include a text value as well?</h2>
+<p>Select the middle mark. The label <strong>35–210 ms</strong> tells you both endpoints without estimating their positions. The numeric fields still determine the drawing. Keep the rows in chronological order and use intervals of the same length.</p>
+<p>For a single measurement per interval, supply one number per sample. For a build that changes stage, a <a href="../deployment-status-mcp/">deployment status card</a> can tell the story more clearly.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/weekly-activity-charts-mac/">
+    <span class="category">Data</span>
+    <span class="title">How to chart a week of steps and sleep on Mac</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/deployment-status-mcp/">
+    <span class="category">Studio</span>
+    <span class="title">How to show a deployment pipeline in an MCP reply</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/weekly-writing-tracker-mac/">
+    <span class="category">Data</span>
+    <span class="title">How to chart a weekly writing goal on Mac</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

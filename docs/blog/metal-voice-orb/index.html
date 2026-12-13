@@ -5,6 +5,7 @@
   <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
   <title>Keeping a floating voice orb light on a Mac · Flare Blog</title>
   <meta name="description" content="When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.">
   <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/">
@@ -19,9 +20,10 @@
   <meta property="og:image:height" content="840">
   <meta property="og:image:alt" content="Flare showing a flight from Toronto to Vancouver and the forecast at landing">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
   <link rel="stylesheet" href="/flare-releases/assets/blog.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Keeping a floating voice orb light on a Mac","description":"When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/","url":"https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Engineering"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Keeping a floating voice orb light on a Mac","description":"When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/","url":"https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"Keeping a floating voice orb light on a Mac","item":"https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/"}]}]}</script>
 </head>
 <body>
   <header>
@@ -32,7 +34,8 @@
     <article>
       <div class="meta">Engineering · 3 min read</div>
       <h1>Keeping a floating voice orb light on a Mac</h1>
-      <p class="lead">When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.</p>
+      <div class="lead"><p>When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.</p>
+</div>
       <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
       <div class="body"><p>A quiet call makes a useful performance test. The transcript has stopped changing. The chat window is hidden. Only the small <a href="../realtime-voice-mac/">voice orb</a> moves. On our first pass, that was enough to keep a noticeable share of one CPU core busy.</p>
 <h2>What was the CPU doing?</h2>

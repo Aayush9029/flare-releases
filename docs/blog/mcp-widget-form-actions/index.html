@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
+  <title>How to connect an editable Flare form to an MCP tool · Flare Blog</title>
+  <meta name="description" content="Return a form from your MCP server. Give each field a unique title and use $form in a button argument to send the values the user actually edited.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to connect an editable Flare form to an MCP tool · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/">
+  <meta property="og:description" content="Return a form from your MCP server. Give each field a unique title and use $form in a button argument to send the values the user actually edited.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/guides/editable-mcp-task-form.webp">
+  <meta property="og:image:width" content="688">
+  <meta property="og:image:height" content="514">
+  <meta property="og:image:alt" content="An Add a task form with an editable title, owner and notes field">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to connect an editable Flare form to an MCP tool","description":"Return a form from your MCP server. Give each field a unique title and use $form in a button argument to send the values the user actually edited.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/","url":"https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/media/guides/editable-mcp-task-form.webp"],"datePublished":"2026-12-13","articleSection":"Studio"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to connect an editable Flare form to an MCP tool","item":"https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Studio · 2 min read</div>
+      <h1>How to connect an editable Flare form to an MCP tool</h1>
+      <div class="lead"><p>Return a form from your MCP server. Give each field a unique title and use $form in a button argument to send the values the user actually edited.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>A task draft usually needs one last change. The owner may be wrong, or the title may need a verb. Put the fields in the reply so the person creating the task can fix both before clicking the action.</p>
+<p><img src="../../media/guides/editable-mcp-task-form.webp" alt="An Add a task form with an editable title, owner and notes field" width="688" height="514" decoding="async" /></p>
+<h2>How do I send the edited fields?</h2>
+<p>Suppose your connected server offers a tool called <code>preview_task</code> that accepts a <code>fields</code> object and returns a preview. A second tool on that server can return this result.</p>
+<pre><code class="language-json">{
+  &quot;structuredContent&quot;: {
+    &quot;widget&quot;: {
+      &quot;template&quot;: &quot;form&quot;,
+      &quot;title&quot;: &quot;Add a task&quot;,
+      &quot;items&quot;: [
+        { &quot;title&quot;: &quot;Title&quot;, &quot;value&quot;: &quot;Send the first draft&quot; },
+        { &quot;title&quot;: &quot;Owner&quot;, &quot;value&quot;: &quot;Maya&quot; },
+        { &quot;title&quot;: &quot;Notes&quot;, &quot;detail&quot;: &quot;Add details…&quot; }
+      ],
+      &quot;actions&quot;: [{
+        &quot;label&quot;: &quot;Preview task&quot;,
+        &quot;tool&quot;: &quot;preview_task&quot;,
+        &quot;arguments&quot;: { &quot;fields&quot;: &quot;$form&quot; }
+      }]
+    }
+  }
+}
+</code></pre>
+<p>Change <strong>Owner</strong> to Alex. Type “Send before lunch” in <strong>Notes</strong>. Click <strong>Preview task</strong>. The server should receive Alex and the new note, even though the initial card said Maya. This makes a useful first test with a tool that only echoes its input.</p>
+<h2>Why did the action get the wrong value?</h2>
+<ul>
+<li>Use a different title for each field. Titles become keys in the submitted object.</li>
+<li>To pass one value, use <code>&quot;$form.Owner&quot;</code> as the entire argument value. Keep the same capitalization as the field.</li>
+<li>Check the tool name against the <a href="../mac-widgets-mcp/">connected server’s catalog</a>. A button returned by one server can call a tool on that same connection.</li>
+</ul>
+<p>When you replace the preview with a tool that creates a record, change the button label to <strong>Create task</strong>. Enabled servers allow calls from every agent, and write actions can take effect immediately.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/smart-lights-mcp-mac/">
+    <span class="category">Mac controls</span>
+    <span class="title">How to control smart lights and Mac volume in one chat</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/deployment-status-mcp/">
+    <span class="category">Studio</span>
+    <span class="title">How to show a deployment pipeline in an MCP reply</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/mac-widgets-mcp/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to control your Mac from a Flare chat</span>
+    <span class="time">4 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

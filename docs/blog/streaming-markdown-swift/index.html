@@ -5,6 +5,7 @@
   <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
   <title>How to bound memory when streaming Markdown in Swift · Flare Blog</title>
   <meta name="description" content="Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.">
   <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/">
@@ -19,9 +20,10 @@
   <meta property="og:image:height" content="840">
   <meta property="og:image:alt" content="Flare showing a flight from Toronto to Vancouver and the forecast at landing">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
   <link rel="stylesheet" href="/flare-releases/assets/blog.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to bound memory when streaming Markdown in Swift","description":"Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/","url":"https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Engineering"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to bound memory when streaming Markdown in Swift","description":"Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/","url":"https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to bound memory when streaming Markdown in Swift","item":"https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/"}]}]}</script>
 </head>
 <body>
   <header>
@@ -32,7 +34,8 @@
     <article>
       <div class="meta">Engineering · 3 min read</div>
       <h1>How to bound memory when streaming Markdown in Swift</h1>
-      <p class="lead">Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.</p>
+      <div class="lead"><p>Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.</p>
+</div>
       <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
       <div class="body"><p>Imagine a reply arriving in three pieces, <code>blue</code>, <code> sky</code> and <code>.</code>. If the interface only wakes up after the period, it still has to display “blue sky.” A buffer that keeps only the latest <strong>piece</strong> would show a single punctuation mark.</p>
 <p>Flare originally handed the renderer a complete, growing Markdown string on each update. That protected the sentence. It also meant that a stalled reader could keep thousands of earlier versions of the same answer alive.</p>

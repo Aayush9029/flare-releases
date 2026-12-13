@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="max-image-preview:large">
+  <title>How to check text contrast from two hex colors on Mac · Flare Blog</title>
+  <meta name="description" content="Give Flare a text color and a background color. Compare their contrast ratio, swap them in the preview and copy a replacement swatch.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to check text contrast from two hex colors on Mac · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/">
+  <meta property="og:description" content="Give Flare a text color and a background color. Compare their contrast ratio, swap them in the preview and copy a replacement swatch.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/guides/text-background-contrast.webp">
+  <meta property="og:image:width" content="688">
+  <meta property="og:image:height" content="280">
+  <meta property="og:image:alt" content="A dark text sample on mint with a contrast ratio of 11.75 to 1 and a button to swap the colors">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to check text contrast from two hex colors on Mac","description":"Give Flare a text color and a background color. Compare their contrast ratio, swap them in the preview and copy a replacement swatch.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/","url":"https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/media/guides/text-background-contrast.webp","https://aayush9029.github.io/flare-releases/media/guides/copy-palette-hex-values.webp"],"datePublished":"2026-12-13","articleSection":"Studio"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to check text contrast from two hex colors on Mac","item":"https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Studio · 2 min read</div>
+      <h1>How to check text contrast from two hex colors on Mac</h1>
+      <div class="lead"><p>Give Flare a text color and a background color. Compare their contrast ratio, swap them in the preview and copy a replacement swatch.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Two adjacent shades of gray can look nearly identical on a palette and land on opposite sides of the contrast threshold for body text. Start with the exact hex values from your design file.</p>
+<blockquote>
+<p>Make two contrast cards for regular text on white. Use #767676 on #FFFFFF for the first and #777777 on #FFFFFF for the second. Which pair meets the minimum for normal text?</p>
+</blockquote>
+<p>The first pair measures about <strong>4.54 to 1</strong>. The second measures about <strong>4.48 to 1</strong>. The <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C minimum for normal text</a> is 4.5 to 1 at level AA. Rounding both examples to one decimal place would hide the difference.</p>
+<p><img src="../../media/guides/text-background-contrast.webp" alt="A dark text sample on mint with a contrast ratio of 11.75 to 1 and a button to swap the colors" width="688" height="280" decoding="async" /></p>
+<h2>Why doesn’t the ratio change when I swap colors?</h2>
+<p>The calculation uses the lighter and darker colors in a fixed order. Click the arrows and the numbers stay the same. What changes is how the letters look against the larger field of color.</p>
+<h2>How do I try another shade?</h2>
+<p>Ask for a palette containing both grays and two darker alternatives. Click a swatch in Flare to copy its hex value. Here’s a wider palette from another project.</p>
+<p><img src="../../media/guides/copy-palette-hex-values.webp" alt="Six Pacific dusk color swatches from navy through mint, peach and plum" width="688" height="290" decoding="async" loading="lazy" /></p>
+<p>Use the final pair in the actual layout. On a translucent panel, the picture behind the text changes the visible background. Check the lightest and darkest areas behind the letters before relying on a single solid-color reading.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/image-aspect-ratio-mac/">
+    <span class="category">Studio</span>
+    <span class="title">How to calculate image dimensions without stretching a screenshot</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/app-screenshot-seo/">
+    <span class="category">Search</span>
+    <span class="title">How to optimize Mac app screenshots for search</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/screenshot-to-chat/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to ask AI about part of your Mac screen</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>
