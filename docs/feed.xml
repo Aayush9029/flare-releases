@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Flare for Mac</title>
+    <link>https://aayush9029.github.io/flare-releases/blog/</link>
+    <atom:link href="https://aayush9029.github.io/flare-releases/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Mac guides and engineering notes from the maker of Flare.</description>
+    <language>en-CA</language>
+    <item>
+      <title>A floating focus timer and lap stopwatch for Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/focus-timer-stopwatch-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/focus-timer-stopwatch-mac/</guid>
+      <description>Ask Flare for a countdown when you have a deadline or a stopwatch when you want to measure a task. Both stay in the chat beside your work.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>A Metal starfield that moves with a SwiftUI slider</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/</guid>
+      <description>Keep stars the same size as a slider grows. Flare uses local coordinates, separate speeds for three layers and a short trail behind each point of light.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How a Mac voice chat handles an interrupted answer</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/mac-voice-interruptions/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/mac-voice-interruptions/</guid>
+      <description>Trace a voice interruption through the Mac audio player and the transcript. A 100 ms example shows why each part of one reply needs its own playback count.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How do you build AI memory that survives a model switch?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/</guid>
+      <description>Follow one design project across two chats. See how Flare separates durable facts, a Markdown plan and the search indexes that help an agent pick up the work.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How do you update an AI preference without duplicates?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/key-value-agent-memory/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/key-value-agent-memory/</guid>
+      <description>Give a preference a stable name and change its value as your plans change. Learn which names Flare treats as identical and how to resolve a conflicting edit.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How does hybrid search rank an AI agent’s memories?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/</guid>
+      <description>Work through one recipe search by hand. See how exact names, SQLite FTS5 prefixes and vector similarity each change which saved fact comes first.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How does on-device vector search work on a Mac?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/vector-search-on-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/vector-search-on-mac/</guid>
+      <description>Trace a saved preference from Apple’s sentence embeddings through Accelerate and sqlite-vec. Learn what to measure and what happens without an embedding.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How Flare delivers automatic Mac updates with Sparkle</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/</guid>
+      <description>Flare checks for updates in the background. A signed feed tells the installed app which build is newer and how to verify the disk image it downloads.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How Flare fades in streaming text with TextKit 2</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/</guid>
+      <description>Draw new words in place as a Mac chat reply arrives. See how Flare schedules a burst of text and redraws the TextKit layers that still have words in motion.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/stream.mp4" type="video/mp4" medium="video" width="960" height="1256">
+        <media:title>How Flare fades in streaming text with TextKit 2</media:title>
+        <media:description>New words in a design review recap fade from violet to the regular text color as a shorter follow-up joins the queue</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/stream.webp" width="960" height="1256"/>
+      </media:content>
+    </item>
+    <item>
+      <title>How Flare’s Siri-inspired voice orb shows call status</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/siri-inspired-voice-orb/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/siri-inspired-voice-orb/</guid>
+      <description>See how a floating Mac voice orb distinguishes listening, thinking, speaking and waiting for approval, even when the microphone is muted or motion is off.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/orb-controls.mp4" type="video/mp4" medium="video" width="684" height="456">
+        <media:title>How Flare’s Siri-inspired voice orb shows call status</media:title>
+        <media:description>The floating Flare orb reveals microphone and end call controls as the pointer moves over it</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/orb.webp" width="684" height="456"/>
+      </media:content>
+    </item>
+    <item>
+      <title>How to add a Calendar event with Siri or a sentence</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/siri-calendar-event-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/siri-calendar-event-mac/</guid>
+      <description>Give Siri a title, date, start time and end time. If you’d rather type, Calendar’s Quick Event field understands those same details.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to adjust Mac volume from the keyboard</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/mac-volume-from-keyboard/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/mac-volume-from-keyboard/</guid>
+      <description>Use your Mac’s volume keys for smaller steps, set an exact output percentage in Flare, and check which device is playing if the volume slider disappears.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/controls.mp4" type="video/mp4" medium="video" width="840" height="1436">
+        <media:title>How to adjust Mac volume from the keyboard</media:title>
+        <media:description>Adjusting Mac output volume on the Sound card above separate lighting and temperature controls</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/controls.webp" width="840" height="1436"/>
+      </media:content>
+    </item>
+    <item>
+      <title>How to calculate image dimensions without stretching a screenshot</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/image-aspect-ratio-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/image-aspect-ratio-mac/</guid>
+      <description>Ask Flare for a dimensions card. Halve, double or swap the width and height to plan an export, then check whether the new format needs a crop.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to carry a preference into your next chat</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/memory-on-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/memory-on-mac/</guid>
+      <description>Mention a preference naturally. Flare can save it on your Mac, find it in a later chat and use it with another model. You can edit the details in Settings.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/remember.mp4" type="video/mp4" medium="video" width="840" height="1004">
+        <media:title>How to carry a preference into your next chat</media:title>
+        <media:description>Using an oat cappuccino preference in another Flare chat</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/remember.webp" width="840" height="1004"/>
+      </media:content>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/memory.mp4" type="video/mp4" medium="video" width="1520" height="1240">
+        <media:title>How to carry a preference into your next chat</media:title>
+        <media:description>Rotating the memory graph, then searching for a hiking preference</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/memory.webp" width="1520" height="1240"/>
+      </media:content>
+    </item>
+    <item>
+      <title>How to change Siri’s language and voice on a Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/siri-language-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/siri-language-mac/</guid>
+      <description>In System Settings, choose Siri or Apple Intelligence &amp; Siri. Use Language for the words Siri understands and Voice for the way it sounds when it replies.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to change the Siri keyboard shortcut on a Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/change-siri-keyboard-shortcut/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/change-siri-keyboard-shortcut/</guid>
+      <description>On macOS 26, use Keyboard shortcut in Siri settings. On macOS 27 with Siri AI, you can change the Spotlight shortcut you use to type a question.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to chart a week of steps and sleep on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/weekly-activity-charts-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/weekly-activity-charts-mac/</guid>
+      <description>Paste seven daily totals into Flare to make a chart you can explore one day at a time. Use separate cards for step counts and sleep duration.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to chart a weekly writing goal on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/weekly-writing-tracker-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/weekly-writing-tracker-mac/</guid>
+      <description>Paste seven daily page counts into Flare. Hover over each bar for the exact number and compare the weekly total with the pages you still need.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to check a flight and the weather at landing on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/flight-status-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/flight-status-mac/</guid>
+      <description>Give Flare a flight number and date. Ask it to check the latest arrival time, then use the destination’s local hour for the forecast.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to check Bitcoin and stocks in one Mac chat</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/bitcoin-stock-watchlist-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/bitcoin-stock-watchlist-mac/</guid>
+      <description>Ask Flare for dated quotes from a search or market data tool. Keep Bitcoin’s 24-hour move separate from the daily change shown beside a stock.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to check Mac battery and storage before a download</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/check-mac-battery-and-storage/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/check-mac-battery-and-storage/</guid>
+      <description>Check your MacBook’s charge, power source, and available disk space in Flare. Learn which storage figure to use before you download and unpack a large file.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to check Private Cloud Compute activity on a Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/apple-intelligence-report-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/apple-intelligence-report-mac/</guid>
+      <description>The Apple Intelligence Report can show requests sent to Private Cloud Compute. Choose a time window in Privacy &amp; Security, export the report and check which activity it covers.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to check text contrast from two hex colors on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/</guid>
+      <description>Give Flare a text color and a background color. Compare their contrast ratio, swap them in the preview and copy a replacement swatch.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to check Wi-Fi on a Mac when a page won’t load</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/check-wifi-on-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/check-wifi-on-mac/</guid>
+      <description>Check whether Wi-Fi is on, confirm which network your Mac joined, and open Wireless Diagnostics. Learn when switching Wi-Fi off can interrupt a Flare chat.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to click Mac buttons by voice when Siri can’t</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/voice-control-vs-siri-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/voice-control-vs-siri-mac/</guid>
+      <description>Turn on Voice Control to select an onscreen button by name or number. Use Command mode to keep instructions out of the document you’re editing.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to compare answers from two AI models on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/compare-ai-answers-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/compare-ai-answers-mac/</guid>
+      <description>Use separate Flare chats for the same question. Check each model’s answer against a small example with a known result and one missing detail.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to compare hourly weather and daylight for a hike</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/hiking-weather-daylight-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/hiking-weather-daylight-mac/</guid>
+      <description>Check the forecast at the trailhead, line it up with your walking time and work backwards from sunset. Flare can show all three in one Mac chat.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to compare two cabin rentals beyond the nightly rate</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/compare-cabin-costs/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/compare-cabin-costs/</guid>
+      <description>Give Flare both listings, the length of your stay and the number of guests. Compare total cost, capacity and round-trip driving time side by side.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to connect an editable Flare form to an MCP tool</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/</guid>
+      <description>Return a form from your MCP server. Give each field a unique title and use $form in a button argument to send the values the user actually edited.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to connect iMCP to Flare and test it on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/connect-imcp-to-flare/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/connect-imcp-to-flare/</guid>
+      <description>Connect iMCP to Flare, test the connection with a system sound, and check which Calendar tools your Mac makes available before letting an agent use them.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to control Apple Music from a floating Mac chat</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/apple-music-mini-player-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/apple-music-mini-player-mac/</guid>
+      <description>Ask Flare what’s playing to get a mini player over your work. Pause, skip tracks or replay ten seconds without bringing Music to the front.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to control smart lights and Mac volume in one chat</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/smart-lights-mcp-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/smart-lights-mcp-mac/</guid>
+      <description>Flare can change Mac volume directly. Connect a compatible MCP server to control a lamp or thermostat from the same reply.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to control your Mac from a Flare chat</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/mac-widgets-mcp/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/mac-widgets-mcp/</guid>
+      <description>Start with Music, try a reminder, then connect a shortcut or an MCP server. The same conversation can hold a player, a checklist and a set of buttons.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/controls.mp4" type="video/mp4" medium="video" width="840" height="1436">
+        <media:title>How to control your Mac from a Flare chat</media:title>
+        <media:description>Changing Mac volume, lamp brightness and the living room temperature in one reply</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/controls.webp" width="840" height="1436"/>
+      </media:content>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/tools.mp4" type="video/mp4" medium="video" width="840" height="1032">
+        <media:title>How to control your Mac from a Flare chat</media:title>
+        <media:description>Adjusting two living room lights with the same brightness slider</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/tools.webp" width="840" height="1032"/>
+      </media:content>
+    </item>
+    <item>
+      <title>How to convert units on Mac and reuse the same calculator</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/convert-units-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/convert-units-mac/</guid>
+      <description>Ask Flare to convert kilograms to pounds, then edit the amount or swap units in the card. Check an entire list of measurements with one question.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to delete Siri history on a Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/delete-siri-history-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/delete-siri-history-mac/</guid>
+      <description>Delete Siri AI conversations in the Siri app. On macOS 26, use Delete Siri &amp; Dictation History in System Settings to clear eligible recordings and transcripts.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to draft a quick reply to Apple Mail on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/quick-reply-from-mail-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/quick-reply-from-mail-mac/</guid>
+      <description>Draft a short answer in Flare, then paste it into the original Mail conversation. You can also find an email by sender and reply from its search result.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to find a file on Mac and show it in Finder</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/show-files-in-finder-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/show-files-in-finder-mac/</guid>
+      <description>Search a project folder by name in Flare, compare paths for files with similar names, and select the right item in Finder without opening its contents.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to find a gap in Apple Calendar that actually fits</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/calendar-free-time-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/calendar-free-time-mac/</guid>
+      <description>Ask Flare to subtract travel, setup and a return buffer from your calendar gaps. Check the start and end times before you add an event.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to find a meeting time across three time zones</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/time-zone-meeting-planner-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/time-zone-meeting-planner-mac/</guid>
+      <description>Use Flare’s time zone slider to move three clocks together. Check the weekday in each city, then confirm the exact date before sending a calendar invite.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to find an Apple Note when you forget its title</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/find-apple-notes-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/find-apple-notes-mac/</guid>
+      <description>Search Apple Notes from Flare using a phrase, folder, tag or attachment type. Preview a match on your Mac and add a line to the right note.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to find restaurants near a landmark in Apple Maps</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/find-restaurants-apple-maps-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/find-restaurants-apple-maps-mac/</guid>
+      <description>Name the landmark and city in Flare, ask for nearby restaurants and open a result in Apple Maps. Compare walking times from the same starting point.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to fix Siri when it stops working on your Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/fix-siri-not-working-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/fix-siri-not-working-mac/</guid>
+      <description>Click Siri in the menu bar and ask a simple question. What happens next tells you whether to check your connection, microphone, speakers or search settings.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to get a quick AI answer without leaving your Mac app</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/quick-answer-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/quick-answer-mac/</guid>
+      <description>Press ⇧⌘Space to open Flare over your work. Ask for a verdict and one calculation you can check, then copy the answer or return to the same window.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to get Siri to speak again on your Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/siri-no-sound-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/siri-no-sound-mac/</guid>
+      <description>If Siri shows an answer but makes no sound, choose spoken responses. Then ask a question aloud and adjust the Sound slider in Control Center while Siri replies.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to keep a Mac awake during a long download</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/keep-mac-awake-during-download/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/keep-mac-awake-during-download/</guid>
+      <description>Keep your Mac awake for up to four hours while the display turns off. Set a timer in Flare, change the end time, or stop it when the download finishes.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to keep an AI project checklist in Markdown</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/scratchpad-for-ai-agents/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/scratchpad-for-ai-agents/</guid>
+      <description>Let an agent update one line of a shared Markdown file. See how Flare handles duplicate text, a stale edit and a project you want to retire.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to keep three things ready to copy on a Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/copy-text-snippets-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/copy-text-snippets-mac/</guid>
+      <description>Ask Flare to make a clipboard card with a separate page for each snippet. Copy the line you need into Messages, Mail or a calendar invitation.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to look up a word in your Mac’s dictionaries with Flare</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/look-up-word-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/look-up-word-mac/</guid>
+      <description>Ask for a dictionary entry in Flare, expand it and use the surrounding sentence to choose a meaning. See what to try when a word has no entry.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to make a coffee tasting scorecard on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/coffee-tasting-scorecard/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/coffee-tasting-scorecard/</guid>
+      <description>Build a five-star scorecard in Flare for aroma, body, sweetness and finish. Rate two coffees with the same criteria and see what changed.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to make a grocery list with a running total</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/grocery-list-total-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/grocery-list-total-mac/</guid>
+      <description>A grocery basket adds up quantities. A shopping checklist shows how much is left to buy. Pick the one that matches the question you’re asking.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to make a Metal shader react to quiet speech</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/</guid>
+      <description>Follow a voice sample from a Mac audio buffer to a ribbon of light in Metal. Work through the noise threshold, the fade between syllables and the shader math.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to make a packing list that adds up bag weight</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/packing-list-weight-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/packing-list-weight-mac/</guid>
+      <description>Give Flare a weight for each item. Check things off as you pack to see what’s in the bag and how much it weighs so far.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to make a two-way translation card on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/translation-cards-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/translation-cards-mac/</guid>
+      <description>Put a phrase and its translation on one Flare card. Swap the order to practise, then copy just the version you want to use.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to migrate SQLite memory indexes without stale results</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/</guid>
+      <description>Keep agent memories, FTS5 tokens and sqlite-vec rows consistent. Test a SQLite migration with a changed preference, a failed embedding and a reopened database.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to play and pause YouTube from a Mac chat</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/</guid>
+      <description>Play a YouTube link or search by title in Flare. Set up mpv and yt-dlp, pause a talk while taking notes, and open videos that require a browser sign-in.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to refresh SwiftUI widgets only while visible</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/swiftui-widget-visibility/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/swiftui-widget-visibility/</guid>
+      <description>Two Sound cards can share one status check. Learn how Flare stops polling when you scroll away and keeps a late read from undoing a change to your volume.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/controls.mp4" type="video/mp4" medium="video" width="840" height="1436">
+        <media:title>How to refresh SwiftUI widgets only while visible</media:title>
+        <media:description>A Mac Sound card above separate controls for a lamp and the living room thermostat in Flare</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/controls.webp" width="840" height="1436"/>
+      </media:content>
+    </item>
+    <item>
+      <title>How to run a Mac script from a button in Flare</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/</guid>
+      <description>Build a small Mac control panel that copies a task and owner in one click. Pass edited form fields to a saved Bash script and review what runs on your Mac.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to run a Mac shortcut from Spotlight or a chat</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/spotlight-vs-ai-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/spotlight-vs-ai-mac/</guid>
+      <description>Press ⌘Space, then ⌘3 to find an action in Spotlight. Use a chat when you need to decide which action fits first.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to run Apple Shortcuts from an AI chat on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/shortcuts-control-panel-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/shortcuts-control-panel-mac/</guid>
+      <description>Give up to four actions their own buttons in Flare. Run an Apple shortcut, open a note or play music from one compact control panel.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to scale a recipe from four servings to six</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/scale-recipe-servings-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/scale-recipe-servings-mac/</guid>
+      <description>Turn ingredients into a recipe card in Flare. Change the serving count to recalculate each amount and tick off the ingredients as you measure.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to search your Flare chat history on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/search-chat-history-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/search-chat-history-mac/</guid>
+      <description>Press ⌘K to find an old question or answer on your Mac. A few letters from two words in the same message can narrow a long list of chats.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to see upcoming subscription renewals on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/subscription-renewal-tracker-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/subscription-renewal-tracker-mac/</guid>
+      <description>Turn a list of billing dates into a renewal calendar in Flare. Compare what’s due this month with the monthly equivalent of an annual plan.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to show a deployment pipeline in an MCP reply</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/</guid>
+      <description>Return a pipeline widget from your build server. Show completed stages, elapsed time and a short status so you can tell an upload from a verified deployment.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to show a range of values in a Flare widget</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/range-chart-widget/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/range-chart-widget/</guid>
+      <description>Use a range chart to show the low and high in each interval. Supply a title, unit and labels to turn the same layout into a response-time chart.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to split a restaurant bill with a tip on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/split-restaurant-bill-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/split-restaurant-bill-mac/</guid>
+      <description>Give Flare the bill before tip. Set the number of diners and move the tip slider. If the shares differ by a cent, check the total before anyone pays.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to stop a streaming SwiftUI chat from jumping</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/</guid>
+      <description>Use scroll geometry to tell a growing answer from a reader scrolling up. A worked example shows when Flare follows a reply and when it leaves your place alone.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to stream an AI widget without running a half-written tool call</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/</guid>
+      <description>A flight card can start to appear while the model is still sending JSON. A button attached to it needs the complete call, the right account and a valid destination.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to summarize a long document on Mac in sections</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/summarize-long-document-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/summarize-long-document-mac/</guid>
+      <description>Check the last line of the text Flare can see. For a long document, summarize each section with its heading and reconcile changes in a final pass.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to teach an AI agent when to remember something</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/</guid>
+      <description>A good memory prompt tells the agent when to look up a fact, when to update it and when a question should leave no lasting record.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to track reading progress across several books</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/reading-progress-tracker-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/reading-progress-tracker-mac/</guid>
+      <description>Make a bookshelf in Flare, select a cover and update your progress with the plus button. Keep a separate place for each book in one conversation.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to turn a link on your Mac into a QR code</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/qr-code-for-link-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/qr-code-for-link-mac/</guid>
+      <description>Paste a public URL into Flare and ask for a QR code. Scan it from your phone or copy the exact text encoded in the square.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to turn a pull request list into a review queue</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/</guid>
+      <description>Ask Flare for a short review queue with author, pull request number and change counts. Open one change at a time and check the surrounding code.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to turn a spending list into a monthly budget chart</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/monthly-expense-chart-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/monthly-expense-chart-mac/</guid>
+      <description>Group a short spending list by category, subtract refunds and give Flare a monthly total. Select a segment of the chart to see the amount behind it.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to turn a travel checklist into Apple Reminders</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/travel-checklist-reminders-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/travel-checklist-reminders-mac/</guid>
+      <description>Keep packing ideas in a Flare checklist. Send the few things that need a due date to Apple Reminders, then check them off from your Mac.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to turn Apple Notes into flashcards and a quiz</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/flashcards-from-notes-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/flashcards-from-notes-mac/</guid>
+      <description>Attach a short note to Flare, ask for one question per fact and reveal each answer when you’re ready. Use a quiz to check the details you mix up.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to turn meeting notes into a Kanban board on Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/kanban-board-from-notes-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/kanban-board-from-notes-mac/</guid>
+      <description>Paste meeting notes into Flare and group the tasks by status. Use a separate priority view to decide what to do first and a timeline for dates.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to turn on Siri on a Mac with macOS 26 or 27</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/turn-on-siri-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/turn-on-siri-mac/</guid>
+      <description>On macOS 27, open System Settings, click Siri and choose Turn on Siri. On macOS 26, look under Apple Intelligence &amp; Siri, turn Siri on and click Enable.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to type to Siri on a Mac without speaking</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/type-to-siri-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/type-to-siri-mac/</guid>
+      <description>With Siri AI on macOS 27, press ⌘Space and type your question in Spotlight. On macOS 26 with Apple Intelligence, press ⌘ twice to start typing.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Keeping a glass SwiftUI panel steady on macOS</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/swiftui-glass-panel-performance/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/swiftui-glass-panel-performance/</guid>
+      <description>How Flare sizes a floating Mac chat, keeps text legible over a busy desktop and runs a brief Metal effect without making the window resize as replies arrive.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>macOS 28 preview wishlist for people who use Siri</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/macos-28-preview/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/macos-28-preview/</guid>
+      <description>Apple’s published Mac features cover macOS 27 Golden Gate. Here are three changes I’d like to see next, and how to handle each task on a Mac today.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>What do the lines in Flare’s memory graph mean?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/memory-graph-on-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/memory-graph-on-mac/</guid>
+      <description>Explore related memories on your Mac. Learn why two facts can look close without a link, why some names disappear and how to correct the text behind a dot.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/memory.mp4" type="video/mp4" medium="video" width="1520" height="1240">
+        <media:title>What do the lines in Flare’s memory graph mean?</media:title>
+        <media:description>Rotating Flare’s memory graph and reading a milk preference near the coffee order</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/memory.webp" width="1520" height="1240"/>
+      </media:content>
+    </item>
+    <item>
+      <title>What does Siri remember on a Mac?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/siri-memory-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/siri-memory-mac/</guid>
+      <description>A previous conversation, a fact in Mail and a suggested contact can all look like memory. You can check each one in a different place.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>When does an AI memory leave your Mac?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/agent-memory-privacy/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/agent-memory-privacy/</guid>
+      <description>Learn what Flare can save automatically in chat and voice, which details a provider can retrieve and how to inspect or remove a preference on your Mac.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Which Siri alternative should you use on a Mac?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/siri-alternatives-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/siri-alternatives-mac/</guid>
+      <description>Use Spotlight to find a file, Voice Control to click a button and Shortcuts to repeat a routine. Try Flare when you want a conversation with controls you can keep using.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Why isn’t Siri hearing me on my Mac?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/siri-not-hearing-me-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/siri-not-hearing-me-mac/</guid>
+      <description>Hold the microphone key and ask Siri a question. If that works, check the wake phrase. If Siri still misses your words, test the microphone in Sound settings.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Answer engine optimization for app guides</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/answer-engine-optimization/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/answer-engine-optimization/</guid>
+      <description>Start with a real question, answer it in the first paragraph and make the answer easy to check in the product. Include the platform, the exact control and any important exception.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Flare keyboard shortcuts for Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/keyboard-shortcuts-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/keyboard-shortcuts-mac/</guid>
+      <description>Press ⇧⌘Space to toggle Flare from any app. With the chat focused, press ⌘/ to find a command, ⌘E for reasoning or ⌘U for the queue.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to ask AI about an open Mac app</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/app-context-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/app-context-mac/</guid>
+      <description>Type @ in Flare, choose an app and review the text from its focused editor. Attach it to your next message or share it in a running voice conversation.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to ask AI about part of your Mac screen</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/screenshot-to-chat/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/screenshot-to-chat/</guid>
+      <description>Press ⇧⌘C in Flare, drag around the area you want to discuss, then review the image in the chat field. Add a question and press ↩ to send it.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to bound memory when streaming Markdown in Swift</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/</guid>
+      <description>Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to connect Flare to a local Ollama model</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/local-ollama-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/local-ollama-mac/</guid>
+      <description>Start Ollama on your Mac, install a local model and choose the Ollama preset in Flare’s provider settings. The default address is http://localhost:11434/v1.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to improve an AI prompt without making it longer</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/optimize-ai-prompts/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/optimize-ai-prompts/</guid>
+      <description>Replace a vague goal with one decision, the facts needed to make it and a way to check the answer. Try the prompt in a fresh chat before turning up reasoning effort.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to keep an AI chat in view on your Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/</guid>
+      <description>Press ⇧⌘Space to open Flare. Click back into your document and the chat stays beside it. Press the shortcut again to put it away.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to keep talking while you work on a Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/realtime-voice-mac/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/realtime-voice-mac/</guid>
+      <description>Select OpenAI in Flare, open a chat and press ⇧⌘V. Hide the panel with ⇧⌘Space. The floating orb keeps voice controls within reach.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <media:content url="https://aayush9029.github.io/flare-releases/media/orb-controls.mp4" type="video/mp4" medium="video" width="684" height="456">
+        <media:title>How to keep talking while you work on a Mac</media:title>
+        <media:description>Hovering over the orb reveals the mute and end call buttons</media:description>
+        <media:thumbnail url="https://aayush9029.github.io/flare-releases/media/orb.webp" width="684" height="456"/>
+      </media:content>
+    </item>
+    <item>
+      <title>How to optimize Mac app screenshots for search</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/app-screenshot-seo/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/app-screenshot-seo/</guid>
+      <description>Show one real task, write the answer next to the image and check the smallest screen first. Readers should be able to follow the steps even while the picture loads.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Keeping a floating voice orb light on a Mac</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/</guid>
+      <description>When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>SEO for a Mac app landing page</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/mac-app-seo/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/mac-app-seo/</guid>
+      <description>Give people a clear way to find the app, check whether it runs on their Mac and reach a trustworthy download. Then verify that search engines can read the same information.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Speeding up the first keystroke in SQLite FTS5</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/</guid>
+      <description>On a test history of 20,000 Flare messages, adding short prefix indexes cut the median one-letter search from 538 ms to 48 ms. The larger index cost us disk space.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>What happens if an AI reply stops halfway?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/streaming-recovery/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/streaming-recovery/</guid>
+      <description>Flare keeps the partial reply and pauses follow-ups when a stream breaks. Check the last complete sentence, then press ⌘↩ to send the next queued question.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Which reasoning level should I use in Flare?</title>
+      <link>https://aayush9029.github.io/flare-releases/blog/reasoning-effort/</link>
+      <guid>https://aayush9029.github.io/flare-releases/blog/reasoning-effort/</guid>
+      <description>Start at Medium for everyday work. Try Low for a quick edit and High for a problem with several constraints. Press ⌘E to adjust effort in the chat.</description>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
