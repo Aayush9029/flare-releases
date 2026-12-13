@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How does hybrid search rank an AI agent’s memories? · Flare Blog</title>
+  <meta name="description" content="Work through one recipe search by hand. See how exact names, SQLite FTS5 prefixes and vector similarity each change which saved fact comes first.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How does hybrid search rank an AI agent’s memories? · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/">
+  <meta property="og:description" content="Work through one recipe search by hand. See how exact names, SQLite FTS5 prefixes and vector similarity each change which saved fact comes first.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How does hybrid search rank an AI agent’s memories?. Flare’s pesto recipe for four servings showing basil, olive oil, pine nuts and Parmesan">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How does hybrid search rank an AI agent’s memories? · Flare Blog">
+  <meta name="twitter:description" content="Work through one recipe search by hand. See how exact names, SQLite FTS5 prefixes and vector similarity each change which saved fact comes first.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/preview.jpg">
+  <meta name="twitter:image:alt" content="How does hybrid search rank an AI agent’s memories?. Flare’s pesto recipe for four servings showing basil, olive oil, pine nuts and Parmesan">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/index.md">
+  <meta property="article:section" content="Agent memory">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How does hybrid search rank an AI agent’s memories?","description":"Work through one recipe search by hand. See how exact names, SQLite FTS5 prefixes and vector similarity each change which saved fact comes first.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/","url":"https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/preview.jpg","https://aayush9029.github.io/flare-releases/media/guides/pesto-recipe-serving-size.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Agent memory"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How does hybrid search rank an AI agent’s memories?","item":"https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Agent memory · 3 min read</div>
+      <h1>How does hybrid search rank an AI agent’s memories?</h1>
+      <div class="lead"><p>Work through one recipe search by hand. See how exact names, SQLite FTS5 prefixes and vector similarity each change which saved fact comes first.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Flare looks for an exact name, ranks matching words and checks for nearby sentence vectors. It combines the positions in those result lists so that a memory with both a word match and a similar meaning can move ahead of a result with only one strong signal.</p>
+<h2>Try three searches for dinner</h2>
+<p>An agent can save a preference while you talk about dinner. To reproduce this example exactly, open <strong>Settings → Memory</strong> and add <code>Weeknight pesto</code> with the value “Pasta with basil and toasted pine nuts.” Keep the recipe quantities in the chat where you can change the serving size.</p>
+<p><img src="../../media/guides/pesto-recipe-serving-size.webp" alt="Flare’s pesto recipe for four servings showing basil, olive oil, pine nuts and Parmesan" width="688" height="352" decoding="async" /></p>
+<p>Try these queries in the search field at the bottom of the Memory pane.</p>
+<ul>
+<li><strong>Weeknight pesto</strong> matches the normalized name. An exact name adds a full point to the score, enough to keep it first.</li>
+<li><strong>bas pin</strong> matches the beginnings of “basil” and “pine.” The terms can occur apart. Both must match for this entry to qualify through full-text search.</li>
+<li><strong>quick dinner</strong> has no matching words in this record. It can still surface if a compatible sentence model finds the idea similar enough.</li>
+</ul>
+<p>Flare quotes each alphanumeric term and adds a prefix marker, so <code>bas pin</code> becomes <code>&quot;bas&quot;* &quot;pin&quot;*</code>. <a href="https://www.sqlite.org/fts5.html">SQLite FTS5</a> orders these matches with BM25. Flare gives occurrences in the name a weight of four and occurrences in the value a weight of one.</p>
+<h2>When can second place win?</h2>
+<p>Consider a hypothetical search with no exact name match. Start counting positions at zero. A word match contributes <code>1.3 / (12 + position)</code>. A vector match contributes <code>1 / (12 + position)</code> if its cosine similarity reaches 0.34.</p>
+<table>
+<thead>
+<tr><th>Memory</th><th>Word position</th><th>Vector position</th><th>Combined score</th></tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>First</td><td>Outside the results</td><td>0.1083</td></tr>
+<tr><td>B</td><td>Second</td><td>Second</td><td>0.1769</td></tr>
+<tr><td>C</td><td>Outside the results</td><td>First</td><td>0.0833</td></tr>
+</tbody>
+</table>
+<p>B wins because it appears near the top of both lists. Its score is a sorting value. Reading it as a probability would give a misleading impression of certainty.</p>
+<h2>How many matches does the model receive?</h2>
+<p>A model in chat or voice can run this search automatically. The memory tool sends up to five matching names and values to the active provider. The answer may mention only one. Settings can show up to 50 results. Flare considers at least 24 candidates from each search method, increasing that number to twice the requested limit for larger searches. A wider search can therefore change the order, too.</p>
+<p>If you already know the name, ask the agent to <strong>recall Weeknight pesto by exact name</strong>. That <a href="../key-value-agent-memory/">direct lookup</a> skips ranking entirely.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/key-value-agent-memory/">
+    <span class="category">Agent memory</span>
+    <span class="title">How do you update an AI preference without duplicates?</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/vector-search-on-mac/">
+    <span class="category">Agent memory</span>
+    <span class="title">How does on-device vector search work on a Mac?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/sqlite-fts5-prefix-search/">
+    <span class="category">Engineering</span>
+    <span class="title">Speeding up the first keystroke in SQLite FTS5</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

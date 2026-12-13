@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>A Metal starfield that moves with a SwiftUI slider · Flare Blog</title>
+  <meta name="description" content="Keep stars the same size as a slider grows. Flare uses local coordinates, separate speeds for three layers and a short trail behind each point of light.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="A Metal starfield that moves with a SwiftUI slider · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/">
+  <meta property="og:description" content="Keep stars the same size as a slider grows. Flare uses local coordinates, separate speeds for three layers and a short trail behind each point of light.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Metal starfield that moves with a SwiftUI slider. Flare’s Pro Max reasoning slider with a purple starfield and a white thumb at the final stop beneath a flight and weather reply">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Metal starfield that moves with a SwiftUI slider · Flare Blog">
+  <meta name="twitter:description" content="Keep stars the same size as a slider grows. Flare uses local coordinates, separate speeds for three layers and a short trail behind each point of light.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/preview.jpg">
+  <meta name="twitter:image:alt" content="A Metal starfield that moves with a SwiftUI slider. Flare’s Pro Max reasoning slider with a purple starfield and a white thumb at the final stop beneath a flight and weather reply">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/index.md">
+  <meta property="article:section" content="Engineering">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"A Metal starfield that moves with a SwiftUI slider","description":"Keep stars the same size as a slider grows. Flare uses local coordinates, separate speeds for three layers and a short trail behind each point of light.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/","url":"https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/preview.jpg","https://aayush9029.github.io/flare-releases/media/effort.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"A Metal starfield that moves with a SwiftUI slider","item":"https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 2 min read</div>
+      <h1>A Metal starfield that moves with a SwiftUI slider</h1>
+      <div class="lead"><p>Keep stars the same size as a slider grows. Flare uses local coordinates, separate speeds for three layers and a short trail behind each point of light.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>To keep stars from stretching as a SwiftUI slider grows, draw them in points measured from the track’s leading edge. Move them by the distance they’ve traveled. When the thumb slides right, the fill reveals more sky while each star keeps its size and course.</p>
+<p><img src="../../media/effort.webp" alt="Flare’s Pro Max reasoning slider with a purple starfield and a white thumb at the final stop beneath a flight and weather reply" width="840" height="1364" decoding="async" /></p>
+<h2>Where should the stars appear?</h2>
+<p>The <a href="../reasoning-effort/">reasoning choices</a> depend on the model. Some lists include a second set of effort levels for Pro. Lighting up the last two stops by position would give the same effort a different appearance depending on which model you chose.</p>
+<p>Flare looks at the effort attached to each stop. Through <strong>High</strong>, the track shows a purple gradient. <strong>Extra high</strong> mixes in the starfield at a strength of 0.32. <strong>Max</strong> raises it to 0.67. While you drag, the thumb follows the pointer and the label previews the nearest choice. Releasing the thumb commits the selection.</p>
+<h2>Use two coordinate systems for one track</h2>
+<p>Consider a star halfway across a 200-point fill. If the shader places it at half the available width, widening the fill to 300 points moves the star from 100 to 150 in a single drag. Every other star shifts by a different amount.</p>
+<p>Flare lets the broad wash of color stretch with the track. The stars use a local coordinate measured in points. Three grids space their cells 6, 11 and 17 points apart. A hash of the cell coordinates gives each star a repeatable offset and brightness.</p>
+<p>The shader subtracts each layer’s travel from the horizontal sample position. As travel increases, you see the same star farther to the right.</p>
+<h2>How do you accelerate without a jump?</h2>
+<p>Multiplying the total running time by a new speed changes the distance for every past second. Ten seconds into a run, switching from 60 to 100 points per second would jump the field forward 400 points.</p>
+<p>Flare eases the speed toward its new target and adds only the distance traveled during the latest frame. Near stars travel faster than distant dust. Each trail extends left, so a pixel near a cell boundary also checks the neighboring cell on its right. Otherwise, the trail would disappear at the seam.</p>
+<p>For a quick visual check, drag slowly from Extra high to Max, then hold still. The stars should keep traveling after the thumb stops. With Reduce Motion or Low Power Mode on, the track keeps a still star pattern at those settings and pauses its animation timeline.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/reasoning-effort/">
+    <span class="category">Mac guide</span>
+    <span class="title">Which reasoning level should I use in Flare?</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/audio-reactive-metal-shader/">
+    <span class="category">Engineering</span>
+    <span class="title">How to make a Metal shader react to quiet speech</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/swiftui-glass-panel-performance/">
+    <span class="category">Engineering</span>
+    <span class="title">Keeping a glass SwiftUI panel steady on macOS</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

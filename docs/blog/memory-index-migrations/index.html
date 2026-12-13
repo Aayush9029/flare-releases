@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How to migrate SQLite memory indexes without stale results · Flare Blog</title>
+  <meta name="description" content="Keep agent memories, FTS5 tokens and sqlite-vec rows consistent. Test a SQLite migration with a changed preference, a failed embedding and a reopened database.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How to migrate SQLite memory indexes without stale results · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/">
+  <meta property="og:description" content="Keep agent memories, FTS5 tokens and sqlite-vec rows consistent. Test a SQLite migration with a changed preference, a failed embedding and a reopened database.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to migrate SQLite memory indexes without stale results. A Flare coffee tasting card scoring aroma, body, sweetness and finish">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to migrate SQLite memory indexes without stale results · Flare Blog">
+  <meta name="twitter:description" content="Keep agent memories, FTS5 tokens and sqlite-vec rows consistent. Test a SQLite migration with a changed preference, a failed embedding and a reopened database.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/preview.jpg">
+  <meta name="twitter:image:alt" content="How to migrate SQLite memory indexes without stale results. A Flare coffee tasting card scoring aroma, body, sweetness and finish">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/index.md">
+  <meta property="article:section" content="Agent memory">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to migrate SQLite memory indexes without stale results","description":"Keep agent memories, FTS5 tokens and sqlite-vec rows consistent. Test a SQLite migration with a changed preference, a failed embedding and a reopened database.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/","url":"https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/preview.jpg","https://aayush9029.github.io/flare-releases/media/guides/coffee-tasting-stars.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Agent memory"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to migrate SQLite memory indexes without stale results","item":"https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Agent memory · 3 min read</div>
+      <h1>How to migrate SQLite memory indexes without stale results</h1>
+      <div class="lead"><p>Keep agent memories, FTS5 tokens and sqlite-vec rows consistent. Test a SQLite migration with a changed preference, a failed embedding and a reopened database.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Give every saved fact a stable integer ID. Use that ID in both search indexes and update all three records in one SQLite transaction. Then test the old search terms after an edit. Seeing a new value in the editor proves very little about what an agent will retrieve.</p>
+<p>Suppose you tell an agent “For filter coffee I always choose a bright citrus roast.” It saves the preference under <code>Beans for filter coffee</code>. A month later you switch to a dark cocoa roast, and the agent updates the same record. A search for <code>citrus</code> is a useful migration test, with one important caveat.</p>
+<p><img src="../../media/guides/coffee-tasting-stars.webp" alt="A Flare coffee tasting card scoring aroma, body, sweetness and finish" width="688" height="420" decoding="async" /></p>
+<h2>Start with a record that owns the text</h2>
+<p>Flare’s <code>Local agent memory</code> migration creates <code>agentMemories</code> with an integer primary key and a unique normalized name. The name can change. The ID stays attached to the fact. Both <code>memorySearch</code> and <code>memoryVectors</code> use it as their row ID. Automatic saves from chat and voice use the same storage operations as edits in Settings.</p>
+<p>Register the vector module whenever the database pool opens a connection. SQLite registers <a href="https://www.sqlite.org/vtab.html">virtual table modules</a> on a connection. Running that setup only on the connection that creates the schema can leave a later reader unable to query the vector table.</p>
+<h2>Account for existing rows</h2>
+<p>Flare creates its memory table empty. Its insert trigger sends new names and values to an external-content FTS5 index. The update trigger removes the old terms before adding the new ones. The delete trigger removes the final terms.</p>
+<p>If you’re adding FTS5 to an existing table, creating triggers leaves older rows unindexed. SQLite documents a <a href="https://www.sqlite.org/fts5.html#external_content_table_pitfalls">rebuild command for external content</a>. You’ll also need to encode existing facts separately if you want them in the vector index.</p>
+<h2>What if a new embedding is unavailable?</h2>
+<p>Flare computes the replacement vector before entering the write transaction. Inside the transaction, it checks the record being edited, writes the fact and removes the old vector. A new vector goes in only when encoding succeeded. This lets the corrected text stay searchable even if the sentence model is unavailable.</p>
+<h2>Verify each path independently</h2>
+<ol>
+<li>Reopen the database and recall <code>Beans for filter coffee</code>. Check that the ID survived and the value mentions cocoa.</li>
+<li>Run a full-text query alone. The old prefix <code>citr</code> should miss that row and <code>coco</code> should find it.</li>
+<li>Use a test encoder with distinct vectors for the two values. Check that the old vector disappeared, including on a failed re-encode.</li>
+<li>Forget the record and repeat the lookups.</li>
+</ol>
+<p>A real sentence model might still relate citrus to cocoa because both notes describe coffee. Separate tests let you distinguish a reasonable <a href="../vector-search-on-mac/">semantic match</a> from a stale index.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/hybrid-memory-retrieval/">
+    <span class="category">Agent memory</span>
+    <span class="title">How does hybrid search rank an AI agent’s memories?</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/vector-search-on-mac/">
+    <span class="category">Agent memory</span>
+    <span class="title">How does on-device vector search work on a Mac?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/sqlite-fts5-prefix-search/">
+    <span class="category">Engineering</span>
+    <span class="title">Speeding up the first keystroke in SQLite FTS5</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

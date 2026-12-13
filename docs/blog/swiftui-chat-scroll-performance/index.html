@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How to stop a streaming SwiftUI chat from jumping · Flare Blog</title>
+  <meta name="description" content="Use scroll geometry to tell a growing answer from a reader scrolling up. A worked example shows when Flare follows a reply and when it leaves your place alone.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How to stop a streaming SwiftUI chat from jumping · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/">
+  <meta property="og:description" content="Use scroll geometry to tell a growing answer from a reader scrolling up. A worked example shows when Flare follows a reply and when it leaves your place alone.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to stop a streaming SwiftUI chat from jumping. Flare streaming a design review recap with three queued follow-ups taking up space above the composer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to stop a streaming SwiftUI chat from jumping · Flare Blog">
+  <meta name="twitter:description" content="Use scroll geometry to tell a growing answer from a reader scrolling up. A worked example shows when Flare follows a reply and when it leaves your place alone.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/preview.jpg">
+  <meta name="twitter:image:alt" content="How to stop a streaming SwiftUI chat from jumping. Flare streaming a design review recap with three queued follow-ups taking up space above the composer">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/index.md">
+  <meta property="article:section" content="Engineering">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to stop a streaming SwiftUI chat from jumping","description":"Use scroll geometry to tell a growing answer from a reader scrolling up. A worked example shows when Flare follows a reply and when it leaves your place alone.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/","url":"https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/preview.jpg","https://aayush9029.github.io/flare-releases/media/queue.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to stop a streaming SwiftUI chat from jumping","item":"https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 2 min read</div>
+      <h1>How to stop a streaming SwiftUI chat from jumping</h1>
+      <div class="lead"><p>Use scroll geometry to tell a growing answer from a reader scrolling up. A worked example shows when Flare follows a reply and when it leaves your place alone.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>A SwiftUI chat can follow a streaming reply without pulling you away from an older message. Remember whether the reader was near the bottom <strong>before</strong> the answer grew. Use that decision when the content or the visible area changes size.</p>
+<p><img src="../../media/queue.webp" alt="Flare streaming a design review recap with three queued follow-ups taking up space above the composer" width="904" height="1232" decoding="async" /></p>
+<h2>How can a new paragraph look like a scroll?</h2>
+<p>Suppose the conversation is 1,200 points tall. You can see 500 points and the top of your view sits at 700. The last line is exactly at the bottom of the window.</p>
+<p>Another paragraph arrives and the conversation grows to 1,280 points. At the old scroll position, you’re suddenly 80 points from the end. If the app checks only that new distance, it concludes you’ve scrolled away. The next paragraph lands out of sight.</p>
+<p>A <a href="../streaming-recovery/">queued follow-up</a> creates a similar problem. It takes space above the composer and shrinks the visible area even if the transcript hasn’t changed.</p>
+<h2>Make the decision in two steps</h2>
+<p>Flare uses <code>onScrollGeometryChange</code> to track the height of the content, the height of the viewport and a Boolean that says whether the reader is near the end. The calculation allows 24 points of slack.</p>
+<pre><code class="language-swift">let visibleBottom = offsetY + viewportHeight
+let isAtBottom = visibleBottom &gt;= contentHeight - 24
+</code></pre>
+<p>When either height changes, Flare checks the previous decision. If the chat was following the answer, it scrolls to the new bottom. When both heights stay the same, the current distance updates that decision.</p>
+<p>Scroll up a few paragraphs during a long answer and the next chunk can arrive below you. Scroll back to the end and the chat follows again. Opening a thread or starting a new turn deliberately resets the view to the bottom.</p>
+<h2>Keep the same row when the database catches up</h2>
+<p>The prompt appears as soon as the turn begins. The transcript combines saved and live messages, adding a live row only when its ID is missing from the saved results. That prevents a second copy from briefly pushing the answer down.</p>
+<p>Flare uses a regular <code>VStack</code> here. It gives up lazy row creation to avoid changes in estimated heights beneath a bottom anchor. That tradeoff deserves a test with your longest conversations, especially if they contain <a href="../swiftui-widget-visibility/">interactive cards</a>. Try scrolling up while a reply grows, adding a queued message and resizing the panel before returning to the last line.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/textkit-streaming-reveal/">
+    <span class="category">Engineering</span>
+    <span class="title">How Flare fades in streaming text with TextKit 2</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/streaming-markdown-swift/">
+    <span class="category">Engineering</span>
+    <span class="title">How to bound memory when streaming Markdown in Swift</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/swiftui-widget-visibility/">
+    <span class="category">Engineering</span>
+    <span class="title">How to refresh SwiftUI widgets only while visible</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

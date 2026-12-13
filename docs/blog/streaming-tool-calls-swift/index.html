@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How to stream an AI widget without running a half-written tool call · Flare Blog</title>
+  <meta name="description" content="A flight card can start to appear while the model is still sending JSON. A button attached to it needs the complete call, the right account and a valid destination.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How to stream an AI widget without running a half-written tool call · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/">
+  <meta property="og:description" content="A flight card can start to appear while the model is still sending JSON. A button attached to it needs the complete call, the right account and a valid destination.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to stream an AI widget without running a half-written tool call. A rendered Flare flight card with a route line, departure and arrival">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to stream an AI widget without running a half-written tool call · Flare Blog">
+  <meta name="twitter:description" content="A flight card can start to appear while the model is still sending JSON. A button attached to it needs the complete call, the right account and a valid destination.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/preview.jpg">
+  <meta name="twitter:image:alt" content="How to stream an AI widget without running a half-written tool call. A rendered Flare flight card with a route line, departure and arrival">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/index.md">
+  <meta property="article:section" content="Engineering">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to stream an AI widget without running a half-written tool call","description":"A flight card can start to appear while the model is still sending JSON. A button attached to it needs the complete call, the right account and a valid destination.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/","url":"https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/preview.jpg","https://aayush9029.github.io/flare-releases/media/guides/toronto-vancouver-flight-status.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to stream an AI widget without running a half-written tool call","item":"https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 2 min read</div>
+      <h1>How to stream an AI widget without running a half-written tool call</h1>
+      <div class="lead"><p>A flight card can start to appear while the model is still sending JSON. A button attached to it needs the complete call, the right account and a valid destination.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>A model sends the title “Flight to Vancouver.” A moment later it sends the time, then the gate, then a button that opens a link. Waiting for every byte makes the chat feel slow. Acting on the first valid fragment can open the wrong link.</p>
+<h2>Give the preview one job</h2>
+<p>Flare assigns a stable card ID to the call’s index within the current batch. As fields arrive, a preview parser extracts enough information to lay out the visible card. A complete title is useful even when the next string ends in the middle of a word.</p>
+<p><img src="../../media/guides/toronto-vancouver-flight-status.webp" alt="A rendered Flare flight card with a route line, departure and arrival" width="688" height="218" decoding="async" /></p>
+<p>This is the finished card. During streaming the preview is disposable. Flare can replace it with a completed result under the same ID. Calls that maintain memory skip visual previews entirely.</p>
+<h2>An index and an ID solve different problems</h2>
+<p>Two calls may arrive interleaved. Flare groups fragments by index as the stream arrives. If a provider later supplies a different nonempty name or ID for the same slot, the assembler rejects the stream. A full snapshot replaces the arguments at that slot. A delta extends them.</p>
+<p>At completion the batch must have unique IDs and indices, and each argument object must decode. A completed batch can include up to 12 calls. A separate, session-level check stops an already handled call ID from running again during the request.</p>
+<h2>What would you test?</h2>
+<table>
+<thead>
+<tr><th>Stream input</th><th>Expected behavior</th></tr>
+</thead>
+<tbody>
+<tr><td>A title followed by an incomplete quote</td><td>A partial view is fine. No action runs</td></tr>
+<tr><td>Two calls whose fragments alternate</td><td>Each gets its own arguments and result</td></tr>
+<tr><td>A second name for a populated slot</td><td>Reject the malformed stream</td></tr>
+<tr><td>An MCP connection replaced after the card appeared</td><td>Refuse the old button action</td></tr>
+</tbody>
+</table>
+<p>One boundary is easy to overlook. A new call with a <strong>new</strong> ID can still request the same real-world action. ID checks alone can’t promise exactly-once delivery. If a network error leaves a calendar write uncertain, check the calendar before retrying. That recovery step matters more than whether the placeholder faded smoothly.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/swiftui-widget-visibility/">
+    <span class="category">Engineering</span>
+    <span class="title">How to refresh SwiftUI widgets only while visible</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/streaming-recovery/">
+    <span class="category">Mac guide</span>
+    <span class="title">What happens if an AI reply stops halfway?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/mcp-widget-form-actions/">
+    <span class="category">Studio</span>
+    <span class="title">How to connect an editable Flare form to an MCP tool</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

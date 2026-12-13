@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How Flare delivers automatic Mac updates with Sparkle · Flare Blog</title>
+  <meta name="description" content="Flare checks for updates in the background. A signed feed tells the installed app which build is newer and how to verify the disk image it downloads.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How Flare delivers automatic Mac updates with Sparkle · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/">
+  <meta property="og:description" content="Flare checks for updates in the background. A signed feed tells the installed app which build is newer and how to verify the disk image it downloads.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Flare delivers automatic Mac updates with Sparkle. A Flare card showing example build, test and deployment stages">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Flare delivers automatic Mac updates with Sparkle · Flare Blog">
+  <meta name="twitter:description" content="Flare checks for updates in the background. A signed feed tells the installed app which build is newer and how to verify the disk image it downloads.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/preview.jpg">
+  <meta name="twitter:image:alt" content="How Flare delivers automatic Mac updates with Sparkle. A Flare card showing example build, test and deployment stages">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/index.md">
+  <meta property="article:section" content="Engineering">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How Flare delivers automatic Mac updates with Sparkle","description":"Flare checks for updates in the background. A signed feed tells the installed app which build is newer and how to verify the disk image it downloads.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/","url":"https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/preview.jpg","https://aayush9029.github.io/flare-releases/media/guides/deployment-pipeline-stages.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How Flare delivers automatic Mac updates with Sparkle","item":"https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 2 min read</div>
+      <h1>How Flare delivers automatic Mac updates with Sparkle</h1>
+      <div class="lead"><p>Flare checks for updates in the background. A signed feed tells the installed app which build is newer and how to verify the disk image it downloads.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>If you installed Flare before it included Sparkle, <a href="https://github.com/Aayush9029/flare-releases/releases/latest">download the current Mac release</a> once. Quit the old copy, open the disk image and replace Flare in Applications. Launch it from Applications. That copy can check for future releases itself.</p>
+<h2>When does an update install?</h2>
+<p>Flare enables automatic checking and installation in its published builds. You can keep using the app while an update downloads. Sparkle can finish installing when you quit. Hiding the floating chat with <span class="keys" role="img" aria-label="Shift Command Space" title="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> leaves the app running. Use <strong>Quit Flare</strong> from the menu bar when you want to close it.</p>
+<p>Sparkle can also present a standard update alert, for example when an update needs attention or the app stays open for a long time. See <a href="https://sparkle-project.org/documentation/customization/">Sparkle’s automatic update settings</a> for the behavior behind those choices.</p>
+<h2>Why sign a download twice?</h2>
+<p>The two checks answer different questions. The Developer ID signature identifies the developer of the Mac app. Apple’s notarization and stapling steps happen during packaging. Sparkle then verifies the exact bytes of the download against an update key that shipped in the installed copy.</p>
+<p>The order matters. Stapling changes the disk image. A signature made just before that step would describe different bytes from the ones a customer actually downloads.</p>
+<h2>How does the update feed find a new build?</h2>
+<p>Flare publishes an <a href="https://github.com/Aayush9029/flare-releases/releases/latest/download/appcast.xml">appcast</a> beside the disk image. The feed has a stable address. Each entry points to a particular versioned download. The entry includes an integer build number, a human-readable version, the minimum macOS version, the file size and its signature.</p>
+<p><img src="../../media/guides/deployment-pipeline-stages.webp" alt="A Flare card showing example build, test and deployment stages" width="688" height="366" decoding="async" /></p>
+<p>The card illustrates the process with sample data. In the release job, the appcast gets its own signature. The public publisher checks both artifacts and compares the uploaded files with the local digests before making the release visible. That keeps a half-uploaded release out of the update path.</p>
+<p>If you’re implementing this yourself, start with <a href="https://sparkle-project.org/documentation/publishing/">Sparkle’s publishing guide</a>. Test the installed build against the next one. A fresh install alone won’t exercise the update path.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/streaming-recovery/">
+    <span class="category">Mac guide</span>
+    <span class="title">What happens if an AI reply stops halfway?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/swiftui-glass-panel-performance/">
+    <span class="category">Engineering</span>
+    <span class="title">Keeping a glass SwiftUI panel steady on macOS</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/mac-widgets-mcp/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to control your Mac from a Flare chat</span>
+    <span class="time">4 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

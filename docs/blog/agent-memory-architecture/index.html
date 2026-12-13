@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How do you build AI memory that survives a model switch? · Flare Blog</title>
+  <meta name="description" content="Follow one design project across two chats. See how Flare separates durable facts, a Markdown plan and the search indexes that help an agent pick up the work.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How do you build AI memory that survives a model switch? · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/">
+  <meta property="og:description" content="Follow one design project across two chats. See how Flare separates durable facts, a Markdown plan and the search indexes that help an agent pick up the work.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How do you build AI memory that survives a model switch?. Flare’s Studio board with Site active, Icons and Story next, and Copy and Photos done">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How do you build AI memory that survives a model switch? · Flare Blog">
+  <meta name="twitter:description" content="Follow one design project across two chats. See how Flare separates durable facts, a Markdown plan and the search indexes that help an agent pick up the work.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/preview.jpg">
+  <meta name="twitter:image:alt" content="How do you build AI memory that survives a model switch?. Flare’s Studio board with Site active, Icons and Story next, and Copy and Photos done">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/index.md">
+  <meta property="article:section" content="Agent memory">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How do you build AI memory that survives a model switch?","description":"Follow one design project across two chats. See how Flare separates durable facts, a Markdown plan and the search indexes that help an agent pick up the work.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/","url":"https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/preview.jpg","https://aayush9029.github.io/flare-releases/media/guides/studio-kanban-board.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Agent memory"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How do you build AI memory that survives a model switch?","item":"https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Agent memory · 3 min read</div>
+      <h1>How do you build AI memory that survives a model switch?</h1>
+      <div class="lead"><p>Follow one design project across two chats. See how Flare separates durable facts, a Markdown plan and the search indexes that help an agent pick up the work.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Keep the project’s state in the app and give each model tools to read and update it. In <a href="../../">Flare</a>, chat and voice use the same local library. Switching providers leaves those records in place. The new model can retrieve relevant facts or the current plan automatically.</p>
+<h2>Which parts of a project should survive?</h2>
+<p>Imagine telling your assistant “At our studio we always show the designer a rough layout first. The copy and photos are ready. We have three days of site work left, then icons.”</p>
+<p><img src="../../media/guides/studio-kanban-board.webp" alt="Flare’s Studio board with Site active, Icons and Story next, and Copy and Photos done" width="688" height="388" decoding="async" /></p>
+<p>The word “always” helps distinguish a standing preference from this week’s tasks. A model can use the two memory tools to separate them. Here’s one way to organize the project.</p>
+<table>
+<thead>
+<tr><th>What you want to keep</th><th>Where it belongs</th><th>When to change it</th></tr>
+</thead>
+<tbody>
+<tr><td>Review a rough layout first</td><td>A memory named Studio review order</td><td>When the review process changes</td></tr>
+<tr><td>Site active, icons next</td><td>Working notes under a Studio heading</td><td>After each work session</td></tr>
+<tr><td>Three discarded headline ideas</td><td>The original chat</td><td>Revisit only if the chosen headline falls through</td></tr>
+</tbody>
+</table>
+<p>The model decides which tools to call. It can miss a decision. Moving an item on a widget doesn’t automatically rewrite the notes, and Flare doesn’t copy the whole chat into the memory library.</p>
+<h2>How does the next model find it?</h2>
+<p>Start a new chat with <span class="keys" role="img" aria-label="Command N" title="Command N"><kbd>⌘</kbd><kbd>N</kbd></span> and pick a model with <span class="keys" role="img" aria-label="Command P" title="Command P"><kbd>⌘</kbd><kbd>P</kbd></span>. Ask “What should I show the studio designer next?”</p>
+<p>The <code>memory</code> tool can look up an <a href="../key-value-agent-memory/">exact name in SQLite</a>. A broader request can search names and values using words and, when available, sentence embeddings. Both search indexes point back to the same saved fact. An edit changes what future lookups return.</p>
+<p>The <code>scratchpad</code> tool reads one Markdown file. A read sends the whole document to the current provider, including other projects under separate headings. <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic’s guide to context engineering</a> describes how short, persistent notes can carry work across sessions.</p>
+<h2>How can you test the handoff?</h2>
+<p>Tell the agent “The designer signed off on the layout. Icons are next.” In <strong>Settings → Memory</strong>, look for the standing preference. Open <strong>… → Review working notes…</strong> to see if the plan changed. Then ask the same question in a fresh chat.</p>
+<p>If the notes still mention a pending layout, correct that line. If the notes are current but the answer is stale, ask the model to read the studio plan and identify the last completed step. That tests whether it can use the saved information when given a more specific cue.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/key-value-agent-memory/">
+    <span class="category">Agent memory</span>
+    <span class="title">How do you update an AI preference without duplicates?</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/scratchpad-for-ai-agents/">
+    <span class="category">Agent memory</span>
+    <span class="title">How to keep an AI project checklist in Markdown</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/agent-memory-privacy/">
+    <span class="category">Agent memory</span>
+    <span class="title">When does an AI memory leave your Mac?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How to make a Metal shader react to quiet speech · Flare Blog</title>
+  <meta name="description" content="Follow a voice sample from a Mac audio buffer to a ribbon of light in Metal. Work through the noise threshold, the fade between syllables and the shader math.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How to make a Metal shader react to quiet speech · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/">
+  <meta property="og:description" content="Follow a voice sample from a Mac audio buffer to a ribbon of light in Metal. Work through the noise threshold, the fade between syllables and the shader math.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to make a Metal shader react to quiet speech. Amber, violet and teal ribbons crossing inside Flare’s glass voice orb above the microphone and end call buttons">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to make a Metal shader react to quiet speech · Flare Blog">
+  <meta name="twitter:description" content="Follow a voice sample from a Mac audio buffer to a ribbon of light in Metal. Work through the noise threshold, the fade between syllables and the shader math.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/preview.jpg">
+  <meta name="twitter:image:alt" content="How to make a Metal shader react to quiet speech. Amber, violet and teal ribbons crossing inside Flare’s glass voice orb above the microphone and end call buttons">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/index.md">
+  <meta property="article:section" content="Engineering">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to make a Metal shader react to quiet speech","description":"Follow a voice sample from a Mac audio buffer to a ribbon of light in Metal. Work through the noise threshold, the fade between syllables and the shader math.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/","url":"https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/preview.jpg","https://aayush9029.github.io/flare-releases/media/orb.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to make a Metal shader react to quiet speech","item":"https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 2 min read</div>
+      <h1>How to make a Metal shader react to quiet speech</h1>
+      <div class="lead"><p>Follow a voice sample from a Mac audio buffer to a ribbon of light in Metal. Work through the noise threshold, the fade between syllables and the shader math.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>To make a Metal shader respond to quiet speech, measure the energy in each audio buffer, ignore levels below a small threshold and give soft sounds more of the available motion. In Flare, a buffer with a root mean square amplitude of 0.017 moves the orb’s target level to 0.30.</p>
+<p><img src="../../media/orb.webp" alt="Amber, violet and teal ribbons crossing inside Flare’s glass voice orb above the microphone and end call buttons" width="684" height="456" decoding="async" /></p>
+<h2>How much should a syllable move the light?</h2>
+<p>A voice waveform swings above and below zero. Averaging those values directly can give you a result close to silence during a sustained vowel. Root mean square, or RMS, squares the samples before averaging them, then takes the square root.</p>
+<p>Flare divides each signed 16-bit microphone sample by 32,768 before doing that calculation. The playback meter gets floating-point samples and uses <code>vDSP_rmsqv</code>. Both paths turn the resulting amplitude into a value between zero and one with the same Swift expression.</p>
+<pre><code class="language-swift">min(1, sqrt(max(0, rms - 0.002) * 6))
+</code></pre>
+<p>For an RMS of 0.017, subtracting 0.002 leaves 0.015. Multiplying by six gives 0.09, whose square root is 0.30. A buffer at or below 0.002 leaves the target at zero. At 0.17 the result reaches the cap.</p>
+<p>That threshold only affects the animation. It doesn’t filter the microphone signal or tell the voice service when a sentence ends.</p>
+<h2>Why does the light fade more slowly than it rises?</h2>
+<p>A fixed change per frame would make the response depend on how frequently the view draws. Flare uses the elapsed time in seconds, capped at a tenth of a second, and moves partway toward the latest measurement.</p>
+<pre><code class="language-swift">let rate: Float = target &gt; level ? 32 : 10
+level += (target - level) * (1 - exp(-elapsed * rate))
+</code></pre>
+<p>For a frame lasting 1/30 of a second, the light covers about 66% of the gap on the way up and 28% on the way down. A consonant can light up the orb quickly while a brief gap between sounds leaves some light behind.</p>
+<h2>Give the loudest sound room inside the sphere</h2>
+<p>The Metal fragment shader combines that smoothed level with the <a href="../siri-inspired-voice-orb/">call’s activity and processing states</a>. The wave bends farther near the center of each ribbon. Toward the edges, a factor based on the square of the horizontal distance tapers the displacement.</p>
+<p>Try feeding the meter alternating soft and loud buffers while holding the call phase steady. Watch the center and the silhouette separately. In Flare, the level can add only 0.04 to the sphere’s base scale of 0.955. Most of the change happens inside the glass.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/siri-inspired-voice-orb/">
+    <span class="category">Engineering</span>
+    <span class="title">How Flare’s Siri-inspired voice orb shows call status</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/metal-voice-orb/">
+    <span class="category">Engineering</span>
+    <span class="title">Keeping a floating voice orb light on a Mac</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/metal-starfield-reasoning-slider/">
+    <span class="category">Engineering</span>
+    <span class="title">A Metal starfield that moves with a SwiftUI slider</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

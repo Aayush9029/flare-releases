@@ -1,0 +1,127 @@
+# Flare for Mac
+
+> A floating AI chat for macOS 26 and later. Use a hosted or local model, speak, share selected app context and control Mac tools from interactive replies.
+
+[Website](https://aayush9029.github.io/flare-releases/) · [Guides](https://aayush9029.github.io/flare-releases/blog/) · [Releases](https://github.com/Aayush9029/flare-releases/releases)
+
+## Using Flare
+- [How to carry a preference into your next chat](https://aayush9029.github.io/flare-releases/blog/memory-on-mac/index.md)
+- [How to control your Mac from a Flare chat](https://aayush9029.github.io/flare-releases/blog/mac-widgets-mcp/index.md)
+- [Flare keyboard shortcuts for Mac](https://aayush9029.github.io/flare-releases/blog/keyboard-shortcuts-mac/index.md)
+- [How to ask AI about an open Mac app](https://aayush9029.github.io/flare-releases/blog/app-context-mac/index.md)
+- [How to ask AI about part of your Mac screen](https://aayush9029.github.io/flare-releases/blog/screenshot-to-chat/index.md)
+- [How to connect Flare to a local Ollama model](https://aayush9029.github.io/flare-releases/blog/local-ollama-mac/index.md)
+- [How to improve an AI prompt without making it longer](https://aayush9029.github.io/flare-releases/blog/optimize-ai-prompts/index.md)
+- [How to keep an AI chat in view on your Mac](https://aayush9029.github.io/flare-releases/blog/floating-chatgpt-mac/index.md)
+- [How to keep talking while you work on a Mac](https://aayush9029.github.io/flare-releases/blog/realtime-voice-mac/index.md)
+- [What happens if an AI reply stops halfway?](https://aayush9029.github.io/flare-releases/blog/streaming-recovery/index.md)
+- [Which reasoning level should I use in Flare?](https://aayush9029.github.io/flare-releases/blog/reasoning-effort/index.md)
+
+## Siri on Mac
+- [How to change Siri’s language and voice on a Mac](https://aayush9029.github.io/flare-releases/blog/siri-language-mac/index.md)
+- [How to change the Siri keyboard shortcut on a Mac](https://aayush9029.github.io/flare-releases/blog/change-siri-keyboard-shortcut/index.md)
+- [How to check Private Cloud Compute activity on a Mac](https://aayush9029.github.io/flare-releases/blog/apple-intelligence-report-mac/index.md)
+- [How to click Mac buttons by voice when Siri can’t](https://aayush9029.github.io/flare-releases/blog/voice-control-vs-siri-mac/index.md)
+- [How to delete Siri history on a Mac](https://aayush9029.github.io/flare-releases/blog/delete-siri-history-mac/index.md)
+- [How to fix Siri when it stops working on your Mac](https://aayush9029.github.io/flare-releases/blog/fix-siri-not-working-mac/index.md)
+- [How to get Siri to speak again on your Mac](https://aayush9029.github.io/flare-releases/blog/siri-no-sound-mac/index.md)
+- [How to turn on Siri on a Mac with macOS 26 or 27](https://aayush9029.github.io/flare-releases/blog/turn-on-siri-mac/index.md)
+- [How to type to Siri on a Mac without speaking](https://aayush9029.github.io/flare-releases/blog/type-to-siri-mac/index.md)
+- [macOS 28 preview wishlist for people who use Siri](https://aayush9029.github.io/flare-releases/blog/macos-28-preview/index.md)
+- [What does Siri remember on a Mac?](https://aayush9029.github.io/flare-releases/blog/siri-memory-mac/index.md)
+- [Which Siri alternative should you use on a Mac?](https://aayush9029.github.io/flare-releases/blog/siri-alternatives-mac/index.md)
+- [Why isn’t Siri hearing me on my Mac?](https://aayush9029.github.io/flare-releases/blog/siri-not-hearing-me-mac/index.md)
+
+## Quick answers
+- [How to compare answers from two AI models on Mac](https://aayush9029.github.io/flare-releases/blog/compare-ai-answers-mac/index.md)
+- [How to convert units on Mac and reuse the same calculator](https://aayush9029.github.io/flare-releases/blog/convert-units-mac/index.md)
+- [How to draft a quick reply to Apple Mail on Mac](https://aayush9029.github.io/flare-releases/blog/quick-reply-from-mail-mac/index.md)
+- [How to find an Apple Note when you forget its title](https://aayush9029.github.io/flare-releases/blog/find-apple-notes-mac/index.md)
+- [How to get a quick AI answer without leaving your Mac app](https://aayush9029.github.io/flare-releases/blog/quick-answer-mac/index.md)
+- [How to look up a word in your Mac’s dictionaries with Flare](https://aayush9029.github.io/flare-releases/blog/look-up-word-mac/index.md)
+- [How to run a Mac shortcut from Spotlight or a chat](https://aayush9029.github.io/flare-releases/blog/spotlight-vs-ai-mac/index.md)
+- [How to search your Flare chat history on Mac](https://aayush9029.github.io/flare-releases/blog/search-chat-history-mac/index.md)
+- [How to summarize a long document on Mac in sections](https://aayush9029.github.io/flare-releases/blog/summarize-long-document-mac/index.md)
+
+## Agent memory
+- [How do you build AI memory that survives a model switch?](https://aayush9029.github.io/flare-releases/blog/agent-memory-architecture/index.md)
+- [How do you update an AI preference without duplicates?](https://aayush9029.github.io/flare-releases/blog/key-value-agent-memory/index.md)
+- [How does hybrid search rank an AI agent’s memories?](https://aayush9029.github.io/flare-releases/blog/hybrid-memory-retrieval/index.md)
+- [How does on-device vector search work on a Mac?](https://aayush9029.github.io/flare-releases/blog/vector-search-on-mac/index.md)
+- [How to keep an AI project checklist in Markdown](https://aayush9029.github.io/flare-releases/blog/scratchpad-for-ai-agents/index.md)
+- [How to migrate SQLite memory indexes without stale results](https://aayush9029.github.io/flare-releases/blog/memory-index-migrations/index.md)
+- [How to teach an AI agent when to remember something](https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/index.md)
+- [What do the lines in Flare’s memory graph mean?](https://aayush9029.github.io/flare-releases/blog/memory-graph-on-mac/index.md)
+- [When does an AI memory leave your Mac?](https://aayush9029.github.io/flare-releases/blog/agent-memory-privacy/index.md)
+
+## Mac controls and automation
+- [A floating focus timer and lap stopwatch for Mac](https://aayush9029.github.io/flare-releases/blog/focus-timer-stopwatch-mac/index.md)
+- [How to add a Calendar event with Siri or a sentence](https://aayush9029.github.io/flare-releases/blog/siri-calendar-event-mac/index.md)
+- [How to adjust Mac volume from the keyboard](https://aayush9029.github.io/flare-releases/blog/mac-volume-from-keyboard/index.md)
+- [How to check Mac battery and storage before a download](https://aayush9029.github.io/flare-releases/blog/check-mac-battery-and-storage/index.md)
+- [How to check Wi-Fi on a Mac when a page won’t load](https://aayush9029.github.io/flare-releases/blog/check-wifi-on-mac/index.md)
+- [How to connect iMCP to Flare and test it on Mac](https://aayush9029.github.io/flare-releases/blog/connect-imcp-to-flare/index.md)
+- [How to control Apple Music from a floating Mac chat](https://aayush9029.github.io/flare-releases/blog/apple-music-mini-player-mac/index.md)
+- [How to control smart lights and Mac volume in one chat](https://aayush9029.github.io/flare-releases/blog/smart-lights-mcp-mac/index.md)
+- [How to find a file on Mac and show it in Finder](https://aayush9029.github.io/flare-releases/blog/show-files-in-finder-mac/index.md)
+- [How to find a gap in Apple Calendar that actually fits](https://aayush9029.github.io/flare-releases/blog/calendar-free-time-mac/index.md)
+- [How to keep a Mac awake during a long download](https://aayush9029.github.io/flare-releases/blog/keep-mac-awake-during-download/index.md)
+- [How to keep three things ready to copy on a Mac](https://aayush9029.github.io/flare-releases/blog/copy-text-snippets-mac/index.md)
+- [How to play and pause YouTube from a Mac chat](https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/index.md)
+- [How to run a Mac script from a button in Flare](https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/index.md)
+- [How to run Apple Shortcuts from an AI chat on Mac](https://aayush9029.github.io/flare-releases/blog/shortcuts-control-panel-mac/index.md)
+- [How to turn a travel checklist into Apple Reminders](https://aayush9029.github.io/flare-releases/blog/travel-checklist-reminders-mac/index.md)
+
+## Trips and itineraries
+- [How to check a flight and the weather at landing on Mac](https://aayush9029.github.io/flare-releases/blog/flight-status-mac/index.md)
+- [How to compare hourly weather and daylight for a hike](https://aayush9029.github.io/flare-releases/blog/hiking-weather-daylight-mac/index.md)
+- [How to compare two cabin rentals beyond the nightly rate](https://aayush9029.github.io/flare-releases/blog/compare-cabin-costs/index.md)
+- [How to find a meeting time across three time zones](https://aayush9029.github.io/flare-releases/blog/time-zone-meeting-planner-mac/index.md)
+- [How to find restaurants near a landmark in Apple Maps](https://aayush9029.github.io/flare-releases/blog/find-restaurants-apple-maps-mac/index.md)
+- [How to make a packing list that adds up bag weight](https://aayush9029.github.io/flare-releases/blog/packing-list-weight-mac/index.md)
+- [How to make a two-way translation card on Mac](https://aayush9029.github.io/flare-releases/blog/translation-cards-mac/index.md)
+
+## Everyday projects
+- [How to make a coffee tasting scorecard on Mac](https://aayush9029.github.io/flare-releases/blog/coffee-tasting-scorecard/index.md)
+- [How to make a grocery list with a running total](https://aayush9029.github.io/flare-releases/blog/grocery-list-total-mac/index.md)
+- [How to scale a recipe from four servings to six](https://aayush9029.github.io/flare-releases/blog/scale-recipe-servings-mac/index.md)
+- [How to track reading progress across several books](https://aayush9029.github.io/flare-releases/blog/reading-progress-tracker-mac/index.md)
+- [How to turn a link on your Mac into a QR code](https://aayush9029.github.io/flare-releases/blog/qr-code-for-link-mac/index.md)
+- [How to turn Apple Notes into flashcards and a quiz](https://aayush9029.github.io/flare-releases/blog/flashcards-from-notes-mac/index.md)
+
+## Charts and calculations
+- [How to chart a week of steps and sleep on Mac](https://aayush9029.github.io/flare-releases/blog/weekly-activity-charts-mac/index.md)
+- [How to chart a weekly writing goal on Mac](https://aayush9029.github.io/flare-releases/blog/weekly-writing-tracker-mac/index.md)
+- [How to check Bitcoin and stocks in one Mac chat](https://aayush9029.github.io/flare-releases/blog/bitcoin-stock-watchlist-mac/index.md)
+- [How to see upcoming subscription renewals on Mac](https://aayush9029.github.io/flare-releases/blog/subscription-renewal-tracker-mac/index.md)
+- [How to show a range of values in a Flare widget](https://aayush9029.github.io/flare-releases/blog/range-chart-widget/index.md)
+- [How to split a restaurant bill with a tip on Mac](https://aayush9029.github.io/flare-releases/blog/split-restaurant-bill-mac/index.md)
+- [How to turn a spending list into a monthly budget chart](https://aayush9029.github.io/flare-releases/blog/monthly-expense-chart-mac/index.md)
+
+## Design and development
+- [How to calculate image dimensions without stretching a screenshot](https://aayush9029.github.io/flare-releases/blog/image-aspect-ratio-mac/index.md)
+- [How to check text contrast from two hex colors on Mac](https://aayush9029.github.io/flare-releases/blog/color-contrast-checker-mac/index.md)
+- [How to connect an editable Flare form to an MCP tool](https://aayush9029.github.io/flare-releases/blog/mcp-widget-form-actions/index.md)
+- [How to show a deployment pipeline in an MCP reply](https://aayush9029.github.io/flare-releases/blog/deployment-status-mcp/index.md)
+- [How to turn a pull request list into a review queue](https://aayush9029.github.io/flare-releases/blog/review-pull-requests-mac/index.md)
+- [How to turn meeting notes into a Kanban board on Mac](https://aayush9029.github.io/flare-releases/blog/kanban-board-from-notes-mac/index.md)
+
+## Inside Flare
+- [A Metal starfield that moves with a SwiftUI slider](https://aayush9029.github.io/flare-releases/blog/metal-starfield-reasoning-slider/index.md)
+- [How a Mac voice chat handles an interrupted answer](https://aayush9029.github.io/flare-releases/blog/mac-voice-interruptions/index.md)
+- [How Flare delivers automatic Mac updates with Sparkle](https://aayush9029.github.io/flare-releases/blog/sparkle-automatic-updates-mac/index.md)
+- [How Flare fades in streaming text with TextKit 2](https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/index.md)
+- [How Flare’s Siri-inspired voice orb shows call status](https://aayush9029.github.io/flare-releases/blog/siri-inspired-voice-orb/index.md)
+- [How to make a Metal shader react to quiet speech](https://aayush9029.github.io/flare-releases/blog/audio-reactive-metal-shader/index.md)
+- [How to refresh SwiftUI widgets only while visible](https://aayush9029.github.io/flare-releases/blog/swiftui-widget-visibility/index.md)
+- [How to stop a streaming SwiftUI chat from jumping](https://aayush9029.github.io/flare-releases/blog/swiftui-chat-scroll-performance/index.md)
+- [How to stream an AI widget without running a half-written tool call](https://aayush9029.github.io/flare-releases/blog/streaming-tool-calls-swift/index.md)
+- [Keeping a glass SwiftUI panel steady on macOS](https://aayush9029.github.io/flare-releases/blog/swiftui-glass-panel-performance/index.md)
+- [How to bound memory when streaming Markdown in Swift](https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/index.md)
+- [Keeping a floating voice orb light on a Mac](https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/index.md)
+- [Speeding up the first keystroke in SQLite FTS5](https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/index.md)
+
+## Search and discovery
+- [Answer engine optimization for app guides](https://aayush9029.github.io/flare-releases/blog/answer-engine-optimization/index.md)
+- [How to optimize Mac app screenshots for search](https://aayush9029.github.io/flare-releases/blog/app-screenshot-seo/index.md)
+- [SEO for a Mac app landing page](https://aayush9029.github.io/flare-releases/blog/mac-app-seo/index.md)

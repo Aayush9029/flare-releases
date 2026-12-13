@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How to play and pause YouTube from a Mac chat · Flare Blog</title>
+  <meta name="description" content="Play a YouTube link or search by title in Flare. Set up mpv and yt-dlp, pause a talk while taking notes, and open videos that require a browser sign-in.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How to play and pause YouTube from a Mac chat · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/">
+  <meta property="og:description" content="Play a YouTube link or search by title in Flare. Set up mpv and yt-dlp, pause a talk while taking notes, and open videos that require a browser sign-in.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to play and pause YouTube from a Mac chat. Example media card for Go Outside! by Alessia Cara with cover art and a Play button">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to play and pause YouTube from a Mac chat · Flare Blog">
+  <meta name="twitter:description" content="Play a YouTube link or search by title in Flare. Set up mpv and yt-dlp, pause a talk while taking notes, and open videos that require a browser sign-in.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/preview.jpg">
+  <meta name="twitter:image:alt" content="How to play and pause YouTube from a Mac chat. Example media card for Go Outside! by Alessia Cara with cover art and a Play button">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/index.md">
+  <meta property="article:section" content="Mac controls">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to play and pause YouTube from a Mac chat","description":"Play a YouTube link or search by title in Flare. Set up mpv and yt-dlp, pause a talk while taking notes, and open videos that require a browser sign-in.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/","url":"https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/preview.jpg","https://aayush9029.github.io/flare-releases/media/guides/media.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Mac controls"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to play and pause YouTube from a Mac chat","item":"https://aayush9029.github.io/flare-releases/blog/youtube-playback-mac/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Mac controls · 2 min read</div>
+      <h1>How to play and pause YouTube from a Mac chat</h1>
+      <div class="lead"><p>Play a YouTube link or search by title in Flare. Set up mpv and yt-dlp, pause a talk while taking notes, and open videos that require a browser sign-in.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Paste a public YouTube link into Flare and ask “Play this video.” With <strong>mpv</strong> and <strong>yt-dlp</strong> installed, the video plays in a separate window. Click <strong>Pause</strong> in the chat to take notes and <strong>Play</strong> to pick up where you left off.</p>
+<h2>Set up the player</h2>
+<p>Flare includes a script called <code>play-media.sh</code>. It uses <a href="https://formulae.brew.sh/formula/mpv">mpv</a> to play video and <a href="https://formulae.brew.sh/formula/yt-dlp">yt-dlp</a> to find the stream. If you use Homebrew, open Terminal and run this command once.</p>
+<pre><code class="language-sh">brew install mpv yt-dlp
+</code></pre>
+<p>Try <a href="https://www.youtube.com/watch?v=0HjcK4sfItk">Apple’s WWDC23 talk on interactive widgets</a>. Copy the link, press <span class="keys" role="img" aria-label="Shift Command Space" title="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span>, paste it, and ask Flare to play it. Look for the title and channel on the card. Click the cover to open the source in your browser.</p>
+<p>Flare uses the same basic card layout for different kinds of media. In this music example, <strong>Play</strong> sits below the artist. A YouTube card can show the video thumbnail and channel in those same positions.</p>
+<p><img src="../../media/guides/media.webp" alt="Example media card for Go Outside! by Alessia Cara with cover art and a Play button" width="688" height="308" decoding="async" /></p>
+<h2>What if I only know the title?</h2>
+<p>Try “Play Bring widgets to life from WWDC23 on the Apple Developer YouTube channel.” The bundled player’s YouTube search uses the first result. If you need a particular recording, ask for a link first, check the channel, then play that link. Two conference sessions can have nearly identical titles.</p>
+<h2>Why do I see Open instead of Play?</h2>
+<p>A video can work in a signed-in browser and fail in a separate player. Flare doesn’t import browser cookies. Choose <strong>Open</strong> to watch there. You can also get this button if a player dependency is missing. If a title search fails before a card appears, try the full public link.</p>
+<p>The original bundled player can start YouTube playback directly. Flare asks you to <a href="../mac-control-panel-scripts/">review the code</a> if you edit the script or use a model that sends tool requests as plain text.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/mac-volume-from-keyboard/">
+    <span class="category">Mac controls</span>
+    <span class="title">How to adjust Mac volume from the keyboard</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/apple-music-mini-player-mac/">
+    <span class="category">Mac controls</span>
+    <span class="title">How to control Apple Music from a floating Mac chat</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/mac-control-panel-scripts/">
+    <span class="category">Mac controls</span>
+    <span class="title">How to run a Mac script from a button in Flare</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

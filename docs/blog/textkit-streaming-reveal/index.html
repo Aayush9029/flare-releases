@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How Flare fades in streaming text with TextKit 2 · Flare Blog</title>
+  <meta name="description" content="Draw new words in place as a Mac chat reply arrives. See how Flare schedules a burst of text and redraws the TextKit layers that still have words in motion.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How Flare fades in streaming text with TextKit 2 · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/">
+  <meta property="og:description" content="Draw new words in place as a Mac chat reply arrives. See how Flare schedules a burst of text and redraws the TextKit layers that still have words in motion.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Flare fades in streaming text with TextKit 2. New words in a design review recap fade from violet to the regular text color as a shorter follow-up joins the queue">
+  <meta property="og:video" content="https://aayush9029.github.io/flare-releases/media/stream.mp4">
+  <meta property="og:video:secure_url" content="https://aayush9029.github.io/flare-releases/media/stream.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="960">
+  <meta property="og:video:height" content="1256">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Flare fades in streaming text with TextKit 2 · Flare Blog">
+  <meta name="twitter:description" content="Draw new words in place as a Mac chat reply arrives. See how Flare schedules a burst of text and redraws the TextKit layers that still have words in motion.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/preview.jpg">
+  <meta name="twitter:image:alt" content="How Flare fades in streaming text with TextKit 2. New words in a design review recap fade from violet to the regular text color as a shorter follow-up joins the queue">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/index.md">
+  <meta property="article:section" content="Engineering">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="module" src="/flare-releases/blog/motion.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How Flare fades in streaming text with TextKit 2","description":"Draw new words in place as a Mac chat reply arrives. See how Flare schedules a burst of text and redraws the TextKit layers that still have words in motion.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/","url":"https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/preview.jpg","https://aayush9029.github.io/flare-releases/media/stream.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How Flare fades in streaming text with TextKit 2","item":"https://aayush9029.github.io/flare-releases/blog/textkit-streaming-reveal/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 2 min read</div>
+      <h1>How Flare fades in streaming text with TextKit 2</h1>
+      <div class="lead"><p>Draw new words in place as a Mac chat reply arrives. See how Flare schedules a burst of text and redraws the TextKit layers that still have words in motion.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>To fade in a streaming answer with TextKit 2, lay out the text you’ve received and animate how the newest words draw. Flare gives each new range a start time. The letters already have a place on the line when their first hint of color appears.</p>
+<p><video width="960" height="1256" muted autoplay loop playsinline disablepictureinpicture preload="none" poster="../../media/stream.webp" data-src="../../media/stream.mp4" aria-label="New words in a design review recap fade from violet to the regular text color as a shorter follow-up joins the queue"></video></p>
+<h2>What happens when a whole paragraph arrives at once?</h2>
+<p>The <a href="../streaming-markdown-swift/">Markdown renderer</a> can receive several sentences in one update. Playing them out at a fixed typing speed would leave the last line waiting long after the answer arrived.</p>
+<p>Flare leaves at most 45 milliseconds between starts. The last range in a batch must start within 400 milliseconds of the update. If 21 ranges arrive together and the first can start immediately, there are 20 gaps to fit into that window. They get 20 milliseconds each.</p>
+<p>That limit applies to the start of the effect. The fade itself lasts 0.7 seconds, and the tint can linger for 1.5 seconds. At most 160 ranges stay on the animation schedule. Older ones settle into ordinary text.</p>
+<p>The boundaries are approximate. The renderer looks for spaces, tabs and line breaks, and it starts a range at the beginning of each new piece. A word split across two updates can light up in parts. Languages that use few spaces can reveal longer stretches together.</p>
+<h2>How do you animate one word in a line?</h2>
+<p>A custom <code>NSTextLayoutFragment</code> looks up the horizontal positions of the range in the line. It clips the drawing area to those edges and draws the line through that opening. The new text rises three points as it fades in. Violet cools toward the secondary label color, then gives way to the text’s original styling.</p>
+<p>This keeps the animation out of the string. A new paragraph or a change in panel width can still reflow the answer, but changing the opacity of a word doesn’t change its width.</p>
+<h2>Why might the fade freeze until you scroll?</h2>
+<p>In Flare’s text view, TextKit draws fragments into separate layers. Marking the parent view for display can leave those layers showing an old frame. On each display tick, Flare finds the first unsettled region, converts the affected rectangle into each intersecting sublayer’s coordinates and marks those areas for display.</p>
+<p>The display link stops when the last range settles. Open a finished reply from <span class="keys" role="img" aria-label="Command K" title="Command K"><kbd>⌘</kbd><kbd>K</kbd></span> and the words are already there. Flare also skips the effect when it creates a text view with Reduce Motion on.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/swiftui-chat-scroll-performance/">
+    <span class="category">Engineering</span>
+    <span class="title">How to stop a streaming SwiftUI chat from jumping</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/streaming-markdown-swift/">
+    <span class="category">Engineering</span>
+    <span class="title">How to bound memory when streaming Markdown in Swift</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/streaming-recovery/">
+    <span class="category">Mac guide</span>
+    <span class="title">What happens if an AI reply stops halfway?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

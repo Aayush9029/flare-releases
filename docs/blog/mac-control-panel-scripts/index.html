@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How to run a Mac script from a button in Flare · Flare Blog</title>
+  <meta name="description" content="Build a small Mac control panel that copies a task and owner in one click. Pass edited form fields to a saved Bash script and review what runs on your Mac.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How to run a Mac script from a button in Flare · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/">
+  <meta property="og:description" content="Build a small Mac control panel that copies a task and owner in one click. Pass edited form fields to a saved Bash script and review what runs on your Mac.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to run a Mac script from a button in Flare. Example task form with Send the first draft in Title and Maya in Owner">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to run a Mac script from a button in Flare · Flare Blog">
+  <meta name="twitter:description" content="Build a small Mac control panel that copies a task and owner in one click. Pass edited form fields to a saved Bash script and review what runs on your Mac.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/preview.jpg">
+  <meta name="twitter:image:alt" content="How to run a Mac script from a button in Flare. Example task form with Send the first draft in Title and Maya in Owner">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/index.md">
+  <meta property="article:section" content="Mac controls">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to run a Mac script from a button in Flare","description":"Build a small Mac control panel that copies a task and owner in one click. Pass edited form fields to a saved Bash script and review what runs on your Mac.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/","url":"https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/preview.jpg","https://aayush9029.github.io/flare-releases/media/guides/editable-mcp-task-form.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Mac controls"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to run a Mac script from a button in Flare","item":"https://aayush9029.github.io/flare-releases/blog/mac-control-panel-scripts/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Mac controls · 2 min read</div>
+      <h1>How to run a Mac script from a button in Flare</h1>
+      <div class="lead"><p>Build a small Mac control panel that copies a task and owner in one click. Pass edited form fields to a saved Bash script and review what runs on your Mac.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>Ask Flare to save a script, then attach it to a button on a form. The button passes the current field values into the saved file each time you click. You can change the text without rewriting the script.</p>
+<h2>Make a button for a handoff note</h2>
+<p>Suppose your team puts the owner in parentheses after every task. You’d like to type the title and owner separately, then paste one line into a meeting agenda. This example uses the first two fields in Flare’s task form.</p>
+<p><img src="../../media/guides/editable-mcp-task-form.webp" alt="Example task form with Send the first draft in Title and Maya in Owner" width="688" height="514" decoding="async" /></p>
+<p>Press <span class="keys" role="img" aria-label="Shift Command Space" title="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> and ask for the file first.</p>
+<blockquote>
+<p>Save a Bash script called copy-task.sh that copies its first argument followed by its second in parentheses. Use printf and pbcopy. Save it without running it.</p>
+</blockquote>
+<p>Review the source before choosing <strong>Save</strong>. This one line does the job.</p>
+<pre><code class="language-sh">printf '%s (%s)' &quot;$1&quot; &quot;$2&quot; | /usr/bin/pbcopy
+</code></pre>
+<p>The quotes keep a title with spaces together. The fixed format also lets you enter a title like “Review 50% draft” without treating the percent sign as an instruction.</p>
+<h2>Connect the form to the saved file</h2>
+<blockquote>
+<p>Create a form with Title and Owner fields. Give it a Copy task button that runs copy-task.sh with <code>$form.Title</code> and <code>$form.Owner</code> as separate arguments, in that order.</p>
+</blockquote>
+<p>Enter “Send the first draft” and “Maya.” Click <strong>Copy task</strong>, check the code and both arguments, and choose <strong>Run</strong>. Paste with <span class="keys" role="img" aria-label="Command V" title="Command V"><kbd>⌘</kbd><kbd>V</kbd></span>. You should get <strong>Send the first draft (Maya)</strong>. Change Owner to Alex and repeat. Each click replaces the clipboard.</p>
+<h2>What do I approve?</h2>
+<p>Choosing <strong>Save</strong> stores the file. Choosing <strong>Run</strong> on the button’s first use lets that button reuse the same script with edited values. Changing the file invalidates the old button. Ask Flare to reconnect it and check the new source.</p>
+<p>Scripts run with your Mac account’s permissions, beyond the folders you share with the built-in Files tool. Keep credentials out of scripts and form fields. Results from button clicks stay on your Mac. If you ask the model to run a script directly, its output goes back to the provider.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/copy-text-snippets-mac/">
+    <span class="category">Mac controls</span>
+    <span class="title">How to keep three things ready to copy on a Mac</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/shortcuts-control-panel-mac/">
+    <span class="category">Mac controls</span>
+    <span class="title">How to run Apple Shortcuts from an AI chat on Mac</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/mcp-widget-form-actions/">
+    <span class="category">Studio</span>
+    <span class="title">How to connect an editable Flare form to an MCP tool</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

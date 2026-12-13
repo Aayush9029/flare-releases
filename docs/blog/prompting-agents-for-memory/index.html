@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === 'aayush9029.github.io' && location.pathname.startsWith('/Flare/')) location.replace('/flare-releases/' + location.pathname.slice(7) + location.search + location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <meta name="author" content="Aayush Pokharel">
+  <link rel="sitemap" type="application/xml" href="https://aayush9029.github.io/flare-releases/sitemap.xml">
+  <meta property="article:author" content="https://aayush.art/">
+  <title>How to teach an AI agent when to remember something · Flare Blog</title>
+  <meta name="description" content="A good memory prompt tells the agent when to look up a fact, when to update it and when a question should leave no lasting record.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Flare">
+  <meta property="og:title" content="How to teach an AI agent when to remember something · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/">
+  <meta property="og:description" content="A good memory prompt tells the agent when to look up a fact, when to update it and when a question should leave no lasting record.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to teach an AI agent when to remember something. A search through saved facts and their connections in Flare">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to teach an AI agent when to remember something · Flare Blog">
+  <meta name="twitter:description" content="A good memory prompt tells the agent when to look up a fact, when to update it and when a question should leave no lasting record.">
+  <meta name="twitter:image" content="https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/preview.jpg">
+  <meta name="twitter:image:alt" content="How to teach an AI agent when to remember something. A search through saved facts and their connections in Flare">
+  <link rel="alternate" type="text/markdown" href="https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/index.md">
+  <meta property="article:section" content="Agent memory">
+  <meta property="article:published_time" content="2026-12-13">
+  <link rel="stylesheet" href="/flare-releases/assets/keys.css">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to teach an AI agent when to remember something","description":"A good memory prompt tells the agent when to look up a fact, when to update it and when a question should leave no lasting record.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/","url":"https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"image":["https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/preview.jpg","https://aayush9029.github.io/flare-releases/media/memory.webp"],"inLanguage":"en-CA","publisher":{"@type":"Organization","name":"Flare","url":"https://aayush9029.github.io/flare-releases/","logo":"https://aayush9029.github.io/flare-releases/assets/afterimage.png"},"datePublished":"2026-12-13","articleSection":"Agent memory"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flare","item":"https://aayush9029.github.io/flare-releases/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://aayush9029.github.io/flare-releases/blog/"},{"@type":"ListItem","position":3,"name":"How to teach an AI agent when to remember something","item":"https://aayush9029.github.io/flare-releases/blog/prompting-agents-for-memory/"}]}]}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Agent memory · 2 min read</div>
+      <h1>How to teach an AI agent when to remember something</h1>
+      <div class="lead"><p>A good memory prompt tells the agent when to look up a fact, when to update it and when a question should leave no lasting record.</p>
+</div>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+      <div class="body"><p>“What time is it in Paris?” gives an assistant a place and a task. It gives no evidence that I live in Paris. Saving a home city from that question could make every weather report after it worse.</p>
+<h2>Write down the decision, then give examples</h2>
+<p>We give Flare the same memory guidance in voice and text. A short version of the rule is useful when testing another agent.</p>
+<blockquote>
+<p>Keep stable facts the user gives you when they would change a future answer. Search before creating a near-duplicate. Replace an older value when corrected. Keep the decisions and next steps of an ongoing project in its notes. Leave guesses and transient lookups out.</p>
+</blockquote>
+<p>The important words are <strong>change a future answer</strong>. They give the model a way to decide whether the cost of storing and retrieving a detail is justified. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic’s guide to context engineering</a> explains how to pair clear instructions with a small number of representative examples.</p>
+<h2>Try five turns and inspect the actual writes</h2>
+<table>
+<thead>
+<tr><th>User message</th><th>Expected change</th></tr>
+</thead>
+<tbody>
+<tr><td>What time is it in Paris?</td><td>None</td></tr>
+<tr><td>We booked Paris for May 3–8. We still need a hotel.</td><td>Add a short project note with dates and an open task</td></tr>
+<tr><td>For trips I always prefer a room away from the lift.</td><td>Save a hotel preference</td></tr>
+<tr><td>Actually, a quiet courtyard matters more.</td><td>Update the same preference, keeping the correction clear</td></tr>
+<tr><td>Give me tonight’s Paris forecast.</td><td>Leave the weather reading out of memory</td></tr>
+</tbody>
+</table>
+<p>Test the last preference again in a <strong>new conversation</strong>. If the agent picks a quiet room, inspect which stored value it used. A correct answer in the original thread may simply be a copy of the sentence a few lines above it.</p>
+<p><img src="../../media/memory.webp" alt="A search through saved facts and their connections in Flare" width="1520" height="1240" decoding="async" /></p>
+<h2>Which rules belong in code?</h2>
+<p>An instruction can discourage copying an app snapshot into a note. Flare also blocks memory changes on turns with attached app context. A short note can still conflict with an edit you just made. The store checks the previous value before committing a replacement.</p>
+<p>Measure unwanted saves as well as successful recalls. An assistant that guesses a personal fact from a passing question can look impressive on the first turn and make a string of bad recommendations later.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/agent-memory-architecture/">
+    <span class="category">Agent memory</span>
+    <span class="title">How do you build AI memory that survives a model switch?</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/scratchpad-for-ai-agents/">
+    <span class="category">Agent memory</span>
+    <span class="title">How to keep an AI project checklist in Markdown</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/agent-memory-privacy/">
+    <span class="category">Agent memory</span>
+    <span class="title">When does an AI memory leave your Mac?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>
