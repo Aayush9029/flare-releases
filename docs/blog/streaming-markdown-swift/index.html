@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>How to bound memory when streaming Markdown in Swift · Flare Blog</title>
+  <meta name="description" content="Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to bound memory when streaming Markdown in Swift · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/">
+  <meta property="og:description" content="Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to bound memory when streaming Markdown in Swift","description":"Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/","url":"https://aayush9029.github.io/flare-releases/blog/streaming-markdown-swift/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Engineering"}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 3 min read</div>
+      <h1>How to bound memory when streaming Markdown in Swift</h1>
+      <p class="lead">Keep the whole reply in one place. When the interface falls behind, let it skip redundant notifications and read the latest text on its next update.</p>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      <div class="body"><p>Imagine a reply arriving in three pieces, <code>blue</code>, <code> sky</code> and <code>.</code>. If the interface only wakes up after the period, it still has to display “blue sky.” A buffer that keeps only the latest <strong>piece</strong> would show a single punctuation mark.</p>
+<p>Flare originally handed the renderer a complete, growing Markdown string on each update. That protected the sentence. It also meant that a stalled reader could keep thousands of earlier versions of the same answer alive.</p>
+<h2>Separate text from the signal to read it</h2>
+<p>The Markdown relay in Flare appends every incoming piece to a string under a lock. Each subscriber gets a small stream of signals. The only information in a signal is that there is text worth reading.</p>
+<pre><code class="language-swift">let (updates, subscriber) = AsyncStream&lt;Void&gt;.makeStream(
+    bufferingPolicy: .bufferingNewest(1)
+)
+</code></pre>
+<p>Swift’s <a href="https://developer.apple.com/documentation/swift/asyncstream/continuation/bufferingpolicy/bufferingnewest(_:)">newest-value buffering policy</a> replaces an older pending signal when the queue fills. The renderer reads the accumulated string when it receives a signal. It can skip directly from “blue” to “blue sky.” Every character is still present.</p>
+<p>There is a second benefit for someone who opens the reasoning summary partway through a reply. A new subscriber gets a signal immediately, even if the provider has already finished sending text.</p>
+<h2>Make the reader deliberately slow</h2>
+<p>We put the old and new relays in separate command-line processes on a Mac with an M4 Pro. Each run appended 16,000 eight-byte pieces and finished the stream before the reader began. The final string had to contain all 128,000 bytes.</p>
+<table>
+<thead>
+<tr><th>Stalled reader</th><th>Before</th><th>After</th></tr>
+</thead>
+<tbody>
+<tr><td>Updates read</td><td>16,001</td><td>1</td></tr>
+<tr><td>Peak process memory</td><td>1,092 MiB</td><td>6 MiB</td></tr>
+</tbody>
+</table>
+<p>The first count includes the initial empty value. These figures describe a deliberately stalled consumer in isolation. An ordinary conversation also has windows, fonts, a database, network buffers and a renderer. Its memory profile is very different.</p>
+<h2>How often should you rebuild a long answer?</h2>
+<p>Flare spaces Markdown builds about 33 milliseconds apart for short replies. As the text crosses 1, 4 and 12 KiB, that interval grows to 50, 67 and 90 milliseconds. The transport keeps reading the stream at its own pace.</p>
+<p>In a separate comparison, we sent the same paced 42-paragraph reply to the original and updated Flare builds on an M4 Pro. We alternated which build ran first over seven pairs. Median process CPU time went from 1.35 seconds to 0.93 seconds. Median peak memory rose from 115 MiB to 122 MiB. Both replies took about 3.9 seconds on the clock.</p>
+<p>That comparison includes every change between the builds, including the rendering schedule, keyboard handling and the thinking indicator. It measures a local stream with a fixed delivery rate. It tells us nothing about how quickly a provider will answer a new question.</p>
+<h2>What should a test protect?</h2>
+<p>Start a reader late. Finish the stream while one update is pending. Then compare the final text with the input, including punctuation, line breaks and a closing code fence. Repeat with two readers and cancel one midway through.</p>
+<p>A bound of one works here because the consumer can always recover the latest complete answer. For events such as tool calls, errors or changes that must be applied in order, discarding an intermediate value would change the result.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/sqlite-fts5-prefix-search/">
+    <span class="category">Engineering</span>
+    <span class="title">Speeding up the first keystroke in SQLite FTS5</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/streaming-recovery/">
+    <span class="category">Mac guide</span>
+    <span class="title">What happens if an AI reply stops halfway?</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/metal-voice-orb/">
+    <span class="category">Engineering</span>
+    <span class="title">Keeping a floating voice orb light on a Mac</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

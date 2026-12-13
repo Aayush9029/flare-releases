@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>How to improve an AI prompt without making it longer · Flare Blog</title>
+  <meta name="description" content="Replace a vague goal with one decision, the facts needed to make it and a way to check the answer. Try the prompt in a fresh chat before turning up reasoning effort.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/optimize-ai-prompts/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to improve an AI prompt without making it longer · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/optimize-ai-prompts/">
+  <meta property="og:description" content="Replace a vague goal with one decision, the facts needed to make it and a way to check the answer. Try the prompt in a fresh chat before turning up reasoning effort.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to improve an AI prompt without making it longer","description":"Replace a vague goal with one decision, the facts needed to make it and a way to check the answer. Try the prompt in a fresh chat before turning up reasoning effort.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/optimize-ai-prompts/","url":"https://aayush9029.github.io/flare-releases/blog/optimize-ai-prompts/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Mac guide"}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Mac guide · 2 min read</div>
+      <h1>How to improve an AI prompt without making it longer</h1>
+      <p class="lead">Replace a vague goal with one decision, the facts needed to make it and a way to check the answer. Try the prompt in a fresh chat before turning up reasoning effort.</p>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      <div class="body"><p>Consider two requests for help with a short trip. The first is easy to write and surprisingly hard to answer well.</p>
+<blockquote>
+<p>Plan a really great morning walk on Toronto Island. Make it fun and interesting, with as many useful local tips and hidden gems as possible.</p>
+</blockquote>
+<p>Here is a shorter version with a decision the reader can use.</p>
+<blockquote>
+<p>I have 60 minutes from Ward’s Island ferry dock. Suggest an out-and-back walk. When should I turn around to leave a 10-minute buffer?</p>
+</blockquote>
+<p>A reader can now check the basic arithmetic. With the same pace in both directions and no stops, 50 minutes of walking gives you 25 minutes each way. A route that depends on a different return dock needs more information. If a ferry departure matters, check the current schedule before leaving.</p>
+<h2>Give the model the missing constraint</h2>
+<p>The phrase “make it fun” leaves several interpretations open. The departure point, finish point and time budget narrow them down. For a different task, find the detail that could actually change the answer.</p>
+<ul>
+<li><strong>Editing a paragraph</strong> — Name the reader and the one decision they need to make.</li>
+<li><strong>Debugging a Mac app</strong> — Include the smallest sequence that reproduces the problem, what happened and what you expected.</li>
+<li><strong>Reading a graph</strong> — Include the axis labels and units. Ask the model to quote the two values it compared.</li>
+</ul>
+<p>If the detail is easier to see than describe, <a href="../screenshot-to-chat/">attach a crop of the screen</a>. Remove anything unrelated first.</p>
+<h2>Compare two prompts in Flare</h2>
+<p>Press <strong>Command–N</strong> to start a fresh chat. Choose a model and leave its <a href="../reasoning-effort/">reasoning level</a> fixed. Send your first prompt. Start another chat before trying the second one so the earlier answer doesn’t give away the missing context.</p>
+<p>Compare the responses against a check you chose beforehand. Did the walking plan leave the buffer? Did the rewrite keep the date? Did the code explanation identify the failing step? Use <strong>Command–K</strong> to bring either conversation back into view.</p>
+<h2>When should I increase effort?</h2>
+<p>If the facts are present and the answer still misses a dependency, try the next level on the slider. Keep the prompt unchanged. A longer wait is worthwhile only if it fixes something you care about. With a missing departure time or a cropped-out axis, the productive next move is to supply that information.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/reasoning-effort/">
+    <span class="category">Mac guide</span>
+    <span class="title">Which reasoning level should I use in Flare?</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/screenshot-to-chat/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to ask AI about part of your Mac screen</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

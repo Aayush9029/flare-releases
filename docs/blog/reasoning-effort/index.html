@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Which reasoning level should I use in Flare? · Flare Blog</title>
+  <meta name="description" content="Start at Medium for everyday work. Try Low for a quick edit and High for a problem with several constraints. Press Command–E to adjust effort in the chat.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/reasoning-effort/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="Which reasoning level should I use in Flare? · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/reasoning-effort/">
+  <meta property="og:description" content="Start at Medium for everyday work. Try Low for a quick edit and High for a problem with several constraints. Press Command–E to adjust effort in the chat.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Which reasoning level should I use in Flare?","description":"Start at Medium for everyday work. Try Low for a quick edit and High for a problem with several constraints. Press Command–E to adjust effort in the chat.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/reasoning-effort/","url":"https://aayush9029.github.io/flare-releases/blog/reasoning-effort/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Mac guide"}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Mac guide · 3 min read</div>
+      <h1>Which reasoning level should I use in Flare?</h1>
+      <p class="lead">Start at Medium for everyday work. Try Low for a quick edit and High for a problem with several constraints. Press Command–E to adjust effort in the chat.</p>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      <div class="body"><p>Suppose you need to turn a messy meeting transcript into a list of decisions. First ask for a short extraction at Low. If half the meeting was spent reversing an earlier decision, give the model the full exchange, ask it to reconcile the two passages, and try High. Check whether it found the reversal.</p>
+<p>That last check is a better guide than the length of the reply. You can ask for a three-line answer at any effort level.</p>
+<h2>Choose a model first</h2>
+<p>Press <strong>Command–P</strong> or click the model name below the message field. The top menu changes providers. The list below changes models. Flare remembers a separate choice for each provider, so switching back to OpenAI restores the model and effort you last selected there.</p>
+<p><strong>GPT-6.2 Sol</strong> is Flare’s starting point for OpenAI. With Sol selected, press <strong>Command–E</strong> to open the small slider. Drag to preview a level and release to save it. Press <strong>Escape</strong> to return to your draft. The same choices appear as a list in <strong>Settings → Providers</strong>.</p>
+<p><img src="../../media/models.webp" alt="Flare’s model picker with GPT-6.2 Sol and the slider set to Pro Max" /></p>
+<h2>How do effort and Pro mode work together?</h2>
+<p>The first positions on the slider change effort in Standard mode. On a model that supports Pro, keep moving right to reach the Pro positions. The label shows both choices. <strong>Pro · Medium</strong> means the request uses Pro mode at Medium effort. Press <strong>Shift–Command–P</strong> to switch modes without changing the effort.</p>
+<table>
+<thead>
+<tr><th>OpenAI model</th><th>Effort range</th><th>Pro</th></tr>
+</thead>
+<tbody>
+<tr><td>GPT-6.3 Astra</td><td>Low to Max</td><td>No</td></tr>
+<tr><td>GPT-6.2 Sol</td><td>Low to Max</td><td>Yes</td></tr>
+<tr><td>GPT-6.1 Terra</td><td>Off to Max</td><td>Yes</td></tr>
+<tr><td>GPT-6 Luna</td><td>Off to Max</td><td>Yes</td></tr>
+</tbody>
+</table>
+<p>The five effort levels are <strong>Low, Medium, High, Extra high</strong> and <strong>Max</strong>. Press <strong>Command–[</strong> or <strong>Command–]</strong> to move one position at a time. For Terra and Luna, <strong>Pro · Direct</strong> is the Pro position with reasoning off. See the <a href="https://developers.openai.com/api/docs/guides/reasoning/">OpenAI reasoning guide</a> for the API concepts.</p>
+<p>Save the upper end for work you can evaluate. For example, ask the model to find a scheduling conflict, quote the two source lines and propose the smallest change. Extra time may help on a hard task. It can also leave you waiting longer for a simple answer.</p>
+<h2>Why do Auto and Off come and go?</h2>
+<p>Each provider and model combination has its own options. <strong>Auto</strong> leaves the effort decision to the provider. <strong>Off</strong> explicitly requests that reasoning be disabled. Flare shows Off for Terra and Luna when using an OpenAI API key. A different account or endpoint can have a different set of choices.</p>
+<p>When the provider supplies a reasoning summary, click <strong>View summary</strong> while the dots are moving. <strong>Command–R</strong> opens the latest available summary again. The elapsed time tells you how long that stage took. Check the answer itself against your source before using it.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/keyboard-shortcuts-mac/">
+    <span class="category">Mac guide</span>
+    <span class="title">Flare keyboard shortcuts for Mac</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/optimize-ai-prompts/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to improve an AI prompt without making it longer</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/realtime-voice-mac/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to keep talking while you work on a Mac</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

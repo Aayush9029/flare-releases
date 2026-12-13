@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>How to connect Flare to a local Ollama model · Flare Blog</title>
+  <meta name="description" content="Start Ollama on your Mac, install a local model and choose the Ollama preset in Flare’s provider settings. The default address is http://localhost:11434/v1.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/local-ollama-mac/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="How to connect Flare to a local Ollama model · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/local-ollama-mac/">
+  <meta property="og:description" content="Start Ollama on your Mac, install a local model and choose the Ollama preset in Flare’s provider settings. The default address is http://localhost:11434/v1.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to connect Flare to a local Ollama model","description":"Start Ollama on your Mac, install a local model and choose the Ollama preset in Flare’s provider settings. The default address is http://localhost:11434/v1.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/local-ollama-mac/","url":"https://aayush9029.github.io/flare-releases/blog/local-ollama-mac/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Mac guide"}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Mac guide · 2 min read</div>
+      <h1>How to connect Flare to a local Ollama model</h1>
+      <p class="lead">Start Ollama on your Mac, install a local model and choose the Ollama preset in Flare’s provider settings. The default address is http://localhost:11434/v1.</p>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      <div class="body"><p>The simplest way to diagnose a local chat setup is to work from the model outwards. First check that the model can answer on its own. Then check that Flare can reach the same server.</p>
+<h2>Check the local model in Terminal</h2>
+<p>Install <a href="https://ollama.com/download/mac">Ollama for macOS</a> and open it. Follow the <a href="https://docs.ollama.com/quickstart">Ollama quickstart</a> to download a model that fits your Mac. Choose one that runs locally if you want the inference to happen on your computer.</p>
+<p>Run this command to see what is installed.</p>
+<pre><code class="language-sh">ollama list
+</code></pre>
+<p>Copy a name from the first column, including the tag after the colon. Run <code>ollama run</code> followed by that name and ask a short question. For a first check, try “Reply with the names of two Canadian lakes.” Once you have an answer, enter <code>/bye</code> to leave the chat.</p>
+<h2>Add the server in Flare</h2>
+<ol>
+<li>Open <a href="../../">Flare</a> and press <strong>Command–comma</strong>. Go to <strong>Providers → Add Endpoint</strong>.</li>
+<li>Open <strong>Use a preset</strong> and choose <strong>Ollama</strong>.</li>
+<li>Check that <strong>Base URL</strong> reads <code>http://localhost:11434/v1</code>. The standard local server accepts requests without a key. Leave the optional key field empty for that setup.</li>
+<li>Click <strong>Verify &amp; Save</strong>. Select the endpoint and the same model you just tested in Terminal.</li>
+<li>Start a new chat with <strong>Command–N</strong>. Check the provider and model below the field and ask the same question.</li>
+</ol>
+<h2>What if the model list is empty?</h2>
+<p>Try the model listing directly from the Mac running Flare.</p>
+<pre><code class="language-sh">curl http://localhost:11434/v1/models
+</code></pre>
+<p>If the connection fails, check that Ollama is running and listening on the expected port. If the response contains an empty list, compare it with <code>ollama list</code>. Make sure both commands are talking to the same installation.</p>
+<p>If you can see the model in Terminal but verification fails, compare the saved address with <a href="https://docs.ollama.com/api/openai-compatibility">Ollama’s OpenAI compatibility guide</a>. Flare appends the request path to the base. Entering a full path ending in <code>/chat/completions</code> puts the model listing at the wrong address.</p>
+<p>Finally, remember that <code>localhost</code> means the Mac running Flare. A server on a second computer needs a different address. Review where that server runs its models before sending a private document.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/reasoning-effort/">
+    <span class="category">Mac guide</span>
+    <span class="title">Which reasoning level should I use in Flare?</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/screenshot-to-chat/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to ask AI about part of your Mac screen</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

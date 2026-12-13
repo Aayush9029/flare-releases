@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="only light">
+    <title>Flare for Mac — Floating AI chat and voice</title>
+    <meta name="description" content="Ask about a note, screenshot or photo in a floating Mac chat. Type @ to share app text, talk with OpenAI in the background or connect a local model.">
+    <link rel="canonical" href="https://aayush9029.github.io/flare-releases/">
+    <meta property="og:url" content="https://aayush9029.github.io/flare-releases/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Flare for Mac">
+    <meta property="og:description" content="Type @ to share a note with Flare. Ask a question, then keep talking while you work in another Mac app.">
+    <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="840">
+    <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+    <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Flare",
+        "operatingSystem": "macOS 26 or later",
+        "applicationCategory": "ProductivityApplication",
+        "description": "Floating Mac chat with app mentions, screenshot questions and background voice conversations.",
+        "softwareVersion": "0.8.0",
+        "image": "https://aayush9029.github.io/flare-releases/assets/afterimage.png",
+        "screenshot": "https://aayush9029.github.io/flare-releases/media/voice.webp",
+        "featureList": ["OpenAI Realtime voice", "Manual app text sharing with @", "Audio-reactive Metal orb", "Screenshot questions", "Reasoning controls", "Message queue", "Local history search", "Local model support"],
+        "author": { "@type": "Person", "name": "Aayush Pokharel", "url": "https://aayush.art/" },
+        "url": "https://aayush9029.github.io/flare-releases/",
+        "downloadUrl": "https://github.com/Aayush9029/flare-releases/releases/latest",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script type="module" crossorigin src="/flare-releases/assets/index-C3BzTvEN.js"></script>
+    <link rel="stylesheet" crossorigin href="/flare-releases/assets/index-BEkKvoWw.css">
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top">
+        <img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="/flare-releases/blog/">Blog</a>
+        <a href="https://github.com/Aayush9029/flare-releases">GitHub
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <section class="intro">
+          <h1>Ask without<br>switching apps.</h1>
+          <p>Press <span class="keys" role="img" aria-label="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> for a floating AI chat on your Mac. Type @ to share a note, drop in a screenshot, or keep talking with the panel hidden.</p>
+          <a id="download" class="download" href="https://github.com/Aayush9029/flare-releases/releases/latest">
+            <svg viewBox="0 0 384 512" width="18" height="24" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Download for Mac
+          </a>
+          <button id="share" type="button" class="download" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="24" aria-hidden="true"><path d="M8 10H5.5A1.5 1.5 0 0 0 4 11.5v9A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-9a1.5 1.5 0 0 0-1.5-1.5H16M12 15V2m-4 4 4-4 4 4"/></svg>
+            <span>Share Flare</span>
+          </button>
+          <small>Free · macOS 26 or later</small>
+          <span id="share-status" role="status"></span>
+          <div class="brew">
+            <code>brew install --cask aayush9029/tap/flare</code>
+            <button hidden id="copy" aria-label="Copy Homebrew command" title="Copy Homebrew command">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="3"/>
+                <path d="M5 16a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 2"/>
+              </svg>
+            </button>
+            <span role="status" id="copy-status"></span>
+          </div>
+        </section>
+        <div class="preview">
+          <fieldset aria-label="App screenshots">
+            <label><input type="radio" name="screen" id="voice" checked><span>Voice</span></label>
+            <label><input type="radio" name="screen" id="chat"><span>Apps</span></label>
+            <label><input type="radio" name="screen" id="models"><span>Models</span></label>
+            <label><input type="radio" name="screen" id="search"><span>Search</span></label>
+          </fieldset>
+          <div class="screens">
+            <img class="voice" fetchpriority="high" src="/flare-releases/media/voice.webp" width="1488" height="1488" alt="Flare answering a spoken follow-up about long shadows in a photo of snow, with a floating voice orb beside the chat">
+            <img class="chat" loading="lazy" src="/flare-releases/media/chat.webp" width="1488" height="1488" alt="A Notes capsule above a question in Flare with GPT-6.3 Astra selected">
+            <img class="models" loading="lazy" src="/flare-releases/media/models.webp" width="1488" height="1488" alt="Choosing GPT-6.2 Sol with the reasoning slider set to Pro Max">
+            <img class="search" loading="lazy" src="/flare-releases/media/search.webp" width="1424" height="1424" alt="Searching local chat history in Flare">
+            <video class="orb-loop" data-src="/flare-releases/media/orb-loop.mp4" width="280" height="280" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <button type="button" id="motion" hidden aria-label="Pause orb animation"></button>
+          </div>
+        </div>
+      </div>
+      <section id="features" aria-label="Features">
+        <a href="/flare-releases/blog/realtime-voice-mac/">
+          <span class="demo">
+            <img src="/flare-releases/media/orb.webp" width="684" height="456" loading="lazy" alt="Hovering reveals the voice orb’s mute and end buttons">
+            <video data-src="/flare-releases/media/orb-controls.mp4" width="684" height="456" muted playsinline preload="none" aria-hidden="true"></video>
+          </span>
+          <h2>Talk in the background</h2>
+          <p>Hide the chat and keep talking. The orb moves with both voices. Hover for the controls or click the orb to return to the transcript.</p>
+        </a>
+        <a href="/flare-releases/blog/app-context-mac/">
+          <img src="/flare-releases/media/app-context.webp" width="984" height="656" loading="lazy" alt="Reviewing an attached Notes snapshot about a winter hike before sending a message">
+          <h2>Bring in a note</h2>
+          <p>Type @, choose an open app and review the text. Share that snapshot with your next message or a voice chat.</p>
+        </a>
+        <a href="/flare-releases/blog/reasoning-effort/">
+          <img src="/flare-releases/media/effort.webp" width="984" height="656" loading="lazy" alt="The compact reasoning slider in a conversation">
+          <h2>Adjust reasoning</h2>
+          <p>Move one slider from quick answers to more involved reasoning. Flare remembers your choice for each provider.</p>
+        </a>
+      </section>
+      <section class="providers">
+        <h2>Choose your model.</h2>
+        <p>Use a provider’s API key or <a href="/flare-releases/blog/local-ollama-mac/">run a model on your Mac</a>. Switch with Command–P.</p>
+        <ul>
+          <li class="openai">OpenAI</li>
+          <li class="anthropic">Anthropic</li>
+          <li class="gemini">Gemini</li>
+          <li class="groq">Groq</li>
+          <li class="openrouter">OpenRouter</li>
+          <li class="ollama">Ollama</li>
+        </ul>
+      </section>
+      <section class="shortcuts" id="shortcuts">
+        <div>
+          <h2>Keyboard shortcuts</h2>
+          <p>Keep your hands on the keyboard. Press Command–/ in Flare to search the commands available in your chat.</p>
+          <a class="more" href="/flare-releases/blog/keyboard-shortcuts-mac/">All shortcuts <span aria-hidden="true">→</span></a>
+        </div>
+        <dl>
+          <div><dt>Show or hide Flare</dt><dd><span class="keys" role="img" aria-label="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span></dd></div>
+          <div><dt>Capture part of the screen</dt><dd><span class="keys" role="img" aria-label="Shift Command C"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd></span></dd></div>
+          <div><dt>Share app context</dt><dd><span class="keys" role="img" aria-label="At sign"><kbd>@</kbd></span></dd></div>
+          <div><dt>Start or end voice</dt><dd><span class="keys" role="img" aria-label="Shift Command V"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>V</kbd></span></dd></div>
+          <div><dt>Mute or unmute</dt><dd><span class="keys" role="img" aria-label="Shift Command M"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd></span></dd></div>
+          <div><dt>Choose a model</dt><dd><span class="keys" role="img" aria-label="Command P"><kbd>⌘</kbd><kbd>P</kbd></span></dd></div>
+          <div><dt>Adjust reasoning</dt><dd><span class="keys" role="img" aria-label="Command E"><kbd>⌘</kbd><kbd>E</kbd></span></dd></div>
+          <div><dt>Focus the queue</dt><dd><span class="keys" role="img" aria-label="Command U"><kbd>⌘</kbd><kbd>U</kbd></span></dd></div>
+          <div><dt>Search chats</dt><dd><span class="keys" role="img" aria-label="Command K"><kbd>⌘</kbd><kbd>K</kbd></span></dd></div>
+        </dl>
+      </section>
+      <section class="questions">
+        <h2>Common questions</h2>
+        <div>
+          <details>
+            <summary>Is Flare free?</summary>
+            <p>Flare is free for macOS 26 or later. Hosted providers charge for API use. OpenAI chat and voice require an OpenAI API key, billed separately from a ChatGPT subscription.</p>
+          </details>
+          <details>
+            <summary>Does the chat stay up when I switch apps?</summary>
+            <p>Yes. Click another app, the desktop or Settings and the chat stays in view. Press Shift–Command–Space to hide it. Flare briefly steps aside while you <a href="/flare-releases/blog/screenshot-to-chat/">capture a screenshot</a>.</p>
+          </details>
+          <details>
+            <summary>Can I talk about a photo I already sent?</summary>
+            <p>Yes. Select OpenAI, open that chat and press Shift–Command–V. Voice can use up to three recent images in the conversation. <a href="/flare-releases/blog/realtime-voice-mac/">See how voice works</a>.</p>
+          </details>
+          <details>
+            <summary>Can Flare read my apps as I work?</summary>
+            <p>Flare only reads text when you choose an app. You can preview it before sharing. It takes a snapshot, so later edits stay in the app. Turn off <a href="/flare-releases/blog/app-context-mac/">app mentions</a> in Settings → General.</p>
+          </details>
+          <details>
+            <summary>Can I send a follow-up while Flare is answering?</summary>
+            <p>Yes. Press Return to queue it. If the connection drops, Flare keeps the partial answer and <a href="/flare-releases/blog/streaming-recovery/">pauses the queue</a> until you decide to continue.</p>
+          </details>
+          <details>
+            <summary>Where do my chats and audio go?</summary>
+            <p>Flare keeps messages, images and transcripts on your Mac. The provider you choose receives the conversation context when you send a message. During a voice call, OpenAI receives recent context and microphone audio. Flare saves no audio recordings.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span><img src="/flare-releases/assets/afterimage.png" width="32" height="32" alt="">Flare for Mac</span>
+      <nav aria-label="Footer">
+        <a href="/flare-releases/blog/">Blog</a>
+        <a href="https://github.com/Aayush9029/flare-releases/releases">Releases</a>
+        <a href="https://github.com/Aayush9029/flare-releases/issues">Report an issue</a>
+      </nav>
+    </footer>
+  </body>
+</html>

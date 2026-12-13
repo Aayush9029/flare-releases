@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Keeping a floating voice orb light on a Mac · Flare Blog</title>
+  <meta name="description" content="When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="Keeping a floating voice orb light on a Mac · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/">
+  <meta property="og:description" content="When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Keeping a floating voice orb light on a Mac","description":"When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/","url":"https://aayush9029.github.io/flare-releases/blog/metal-voice-orb/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Engineering"}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 3 min read</div>
+      <h1>Keeping a floating voice orb light on a Mac</h1>
+      <p class="lead">When the chat is hidden, the orb still needs to react to speech. We measured the work of drawing that one small window, then moved its animation loop into MetalKit.</p>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      <div class="body"><p>A quiet call makes a useful performance test. The transcript has stopped changing. The chat window is hidden. Only the small <a href="../realtime-voice-mac/">voice orb</a> moves. On our first pass, that was enough to keep a noticeable share of one CPU core busy.</p>
+<h2>What was the CPU doing?</h2>
+<p>The first version used a SwiftUI timeline to drive a shader. The shader ran on the GPU, but the clock still asked SwiftUI to update the view on each tick. We could see the cost in a test that never touched a microphone or sent a network request.</p>
+<p>Flare keeps the microphone button, hang-up button, accessibility labels and window gestures in SwiftUI. A small <a href="https://developer.apple.com/documentation/metalkit/mtkview">MetalKit view</a> draws the sphere. The view reads the current level when it draws each frame. New audio samples can arrive without asking SwiftUI to lay out the chat again.</p>
+<p>The fragment shader calculates a surface normal for the sphere and bends the view of three colored ribbons at different depths. A second highlight near the rim gives the surface a reflection. The ribbons borrow their colors from Flare’s lightning bolt.</p>
+<h2>How do you keep the animation in sync with the answer?</h2>
+<p>Audio arrives in bursts. One network packet can contain speech that the listener will hear much later. If the orb follows packet arrival, it can finish a sentence before the speaker does.</p>
+<p>Flare measures the incoming microphone samples and taps the audio player as it renders the reply. It calculates the root mean square amplitude of each buffer. A fast rise and a slightly slower fall let the light follow each syllable without flickering between them. The renderer uses the time between frames to keep that motion consistent at different refresh rates.</p>
+<p>Muting turns the light red. The reply still moves the ribbons while it plays. Once the reply ends, the red orb settles and stops rendering.</p>
+<h2>How often should the orb draw?</h2>
+<p>When the microphone is quiet, the surface moves slowly at 15 frames per second. It can reach 30 while either person is speaking. Low Power Mode limits it to 12. Muting an idle microphone or enabling Reduce Motion leaves a still frame. Ending the call removes the window and releases the drawables.</p>
+<h2>What changed in the first measurements?</h2>
+<p>We hid the main Flare panel on an M4 Pro Mac and recorded process CPU time across three two-second windows for each state. One test fed the same synthetic speech samples every 100 milliseconds. Each number is the median share of <strong>one CPU core</strong> for that state in a debug build.</p>
+<table>
+<thead>
+<tr><th>Orb state</th><th>SwiftUI timeline</th><th>MetalKit</th></tr>
+</thead>
+<tbody>
+<tr><td>Waiting for speech</td><td>9.21%</td><td>2.38%</td></tr>
+<tr><td>Reacting to speech</td><td>37.62%</td><td>4.92%</td></tr>
+<tr><td>Muted and quiet</td><td>0.04%</td><td>0.02%</td></tr>
+</tbody>
+</table>
+<p>These measurements isolate the window and simulated voice input. A real conversation adds microphone processing, networking, playback and transcription. The table measures CPU use only. It cannot tell us the battery cost of a call.</p>
+<p>We repeated the test in Flare 0.8 with the new glass controls hidden. The median was 1.82% while waiting, 2.91% with a simulated speaking level and 0.01% while muted and quiet.</p>
+<p>A practical check for another app is to hide its main window, leave the smallest animated control visible and measure again. Then stop the animation. The difference gives you a place to start investigating.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/realtime-voice-mac/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to keep talking while you work on a Mac</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/streaming-markdown-swift/">
+    <span class="category">Engineering</span>
+    <span class="title">How to bound memory when streaming Markdown in Swift</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/sqlite-fts5-prefix-search/">
+    <span class="category">Engineering</span>
+    <span class="title">Speeding up the first keystroke in SQLite FTS5</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

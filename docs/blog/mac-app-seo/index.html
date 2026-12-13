@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>SEO for a Mac app landing page · Flare Blog</title>
+  <meta name="description" content="Give people a clear way to find the app, check whether it runs on their Mac and reach a trustworthy download. Then verify that search engines can read the same information.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/mac-app-seo/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="SEO for a Mac app landing page · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/mac-app-seo/">
+  <meta property="og:description" content="Give people a clear way to find the app, check whether it runs on their Mac and reach a trustworthy download. Then verify that search engines can read the same information.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SEO for a Mac app landing page","description":"Give people a clear way to find the app, check whether it runs on their Mac and reach a trustworthy download. Then verify that search engines can read the same information.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/mac-app-seo/","url":"https://aayush9029.github.io/flare-releases/blog/mac-app-seo/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Search"}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Search · 2 min read</div>
+      <h1>SEO for a Mac app landing page</h1>
+      <p class="lead">Give people a clear way to find the app, check whether it runs on their Mac and reach a trustworthy download. Then verify that search engines can read the same information.</p>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      <div class="body"><p>A person who types “Flare” could be looking for a light, a photographic effect or a piece of software. Someone who types “floating AI chat for Mac” has described a job. The useful landing page has to make sense to both readers.</p>
+<p>Here’s the search engine optimization checklist we used for <a href="../../">Flare for Mac</a>. You can run it before the first visitor arrives.</p>
+<h2>Read the page with the images missing</h2>
+<p>Look at the browser title, first heading and line immediately below it. Can you work out what opens, where it runs and how to start? On Flare’s page, the title names the platform and the first paragraph gives the keyboard shortcut. The minimum macOS version sits beside the installation choices.</p>
+<p>The screenshot has a different job. It shows the size of the floating panel and what a real exchange looks like. The caption or alternative text should describe what someone would learn by looking at the picture.</p>
+<h2>Test one path from search to installation</h2>
+<p>Open the page on a Mac. Follow the download link, verify the release destination and compare the app’s requirements with the site. If you also publish a Homebrew command, copy it exactly as a reader would.</p>
+<p>Now try a phone. A person who finds a Mac app on an iPhone often wants to send the link to a computer. Flare offers the iOS share sheet there. The link points to the product page so the next person sees the right installation choices for their device.</p>
+<h2>Inspect what the server sends</h2>
+<p>For a site that lives under a project path, a link to <code>/blog/</code> can send a reader to the root of the wrong site. Check the deployed HTML as well as the local preview.</p>
+<pre><code class="language-sh">curl -fsSL https://aayush9029.github.io/flare-releases/ |
+  grep -E '&lt;title&gt;|canonical|href=.*blog/'
+</code></pre>
+<p>Follow the blog link. Check the <a href="../../sitemap.xml">sitemap</a> for a single preferred address for each page. Each URL should load directly, have its own title and return the same address in its canonical link. Keep the text and ordinary links in the initial HTML so readers can use them before interactive features start.</p>
+<h2>Measure the right thing</h2>
+<p>A smaller asset folder is useful, but it won’t tell you how quickly the first screenshot appeared. Check the first visit on a slow connection and switch between screenshots before they finish loading. After publication, use search performance data to see which queries bring people to the guides and which bring them to the download page.</p>
+<p>The <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google SEO Starter Guide</a> is a good reference when working through crawlability, page titles and descriptive links.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/app-screenshot-seo/">
+    <span class="category">Search</span>
+    <span class="title">How to optimize Mac app screenshots for search</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/answer-engine-optimization/">
+    <span class="category">Search</span>
+    <span class="title">Answer engine optimization for app guides</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/sqlite-fts5-prefix-search/">
+    <span class="category">Engineering</span>
+    <span class="title">Speeding up the first keystroke in SQLite FTS5</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>

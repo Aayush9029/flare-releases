@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Speeding up the first keystroke in SQLite FTS5 · Flare Blog</title>
+  <meta name="description" content="On a test history of 20,000 Flare messages, adding short prefix indexes cut the median one-letter search from 538 ms to 48 ms. The larger index cost us disk space.">
+  <link rel="canonical" href="https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/">
+  <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
+  <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
+  <meta property="og:title" content="Speeding up the first keystroke in SQLite FTS5 · Flare Blog">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/">
+  <meta property="og:description" content="On a test history of 20,000 Flare messages, adding short prefix indexes cut the median one-letter search from 538 ms to 48 ms. The larger index cost us disk space.">
+  <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="840">
+  <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/flare-releases/assets/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Speeding up the first keystroke in SQLite FTS5","description":"On a test history of 20,000 Flare messages, adding short prefix indexes cut the median one-letter search from 538 ms to 48 ms. The larger index cost us disk space.","mainEntityOfPage":"https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/","url":"https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/","image":"https://aayush9029.github.io/flare-releases/media/afterimage.jpg","author":{"@type":"Person","name":"Aayush Pokharel","url":"https://aayush.art/"},"datePublished":"2026-12-12","articleSection":"Engineering"}</script>
+</head>
+<body>
+  <header>
+    <div><a class="brand" href="/flare-releases/"><img src="/flare-releases/assets/afterimage.png" width="48" height="48" alt="">Flare</a><span aria-hidden="true">/</span><a href="/flare-releases/blog/">Blog</a></div>
+    <nav aria-label="Main"><a href="/flare-releases/">Get Flare</a><a href="https://github.com/Aayush9029/flare-releases">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <article>
+      <div class="meta">Engineering · 2 min read</div>
+      <h1>Speeding up the first keystroke in SQLite FTS5</h1>
+      <p class="lead">On a test history of 20,000 Flare messages, adding short prefix indexes cut the median one-letter search from 538 ms to 48 ms. The larger index cost us disk space.</p>
+      <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+      <div class="body"><p>Open <a href="../../">Flare</a>, press <strong>Command–K</strong> and type one letter. That first letter can be the most expensive query you send. By the time you finish typing a distinctive word, a conventional full-text index already has an excellent idea of which messages might match.</p>
+<p>In our test vocabulary, almost every distinct term started with the same letter. A search for <code>w*</code> therefore made a useful worst case. A benchmark that only sent complete words would have missed the pause.</p>
+<h2>Index the part people type first</h2>
+<p>SQLite’s <a href="https://www.sqlite.org/fts5.html#prefix_indexes">FTS5 prefix indexes</a> store an extra index for each configured prefix length. We added <code>prefix = '1 2 3'</code> to the search table. The query still quotes each search term and puts the asterisk outside the quotes.</p>
+<p>Flare shows conversations in its results. A single conversation might have dozens of matching messages. We take up to 300 ranked message hits first, then group them into at most 40 conversations. That bounds the work after ranking. Materializing the first result also keeps the call to <code>snippet()</code> in the portion of the query where SQLite accepts it.</p>
+<h2>What changed on the same history?</h2>
+<p>We seeded 200 conversations with 100 messages each and 60 words per message. We ran the search query once to warm it up, then recorded the median of five runs on an M4 Pro. These are in-memory SQL timings. Typing, laying out results and drawing the window add their own costs.</p>
+<table>
+<thead>
+<tr><th>Query</th><th>Before</th><th>After</th></tr>
+</thead>
+<tbody>
+<tr><td><code>w*</code></td><td>538.34 ms</td><td>47.69 ms</td></tr>
+<tr><td><code>w20*</code></td><td>26.62 ms</td><td>15.82 ms</td></tr>
+<tr><td><code>w4000*</code></td><td>1.02 ms</td><td>0.56 ms</td></tr>
+</tbody>
+</table>
+<p>The compacted database grew from <strong>21.23 MiB to 29.80 MiB</strong> across the whole schema change. If your users submit complete search terms, measure their actual queries before buying that extra space.</p>
+<h2>Deletion exposed a second problem</h2>
+<p>The message identifier is text. Looking it up in an unindexed FTS column for every message made deleting a long conversation expensive. Flare now maps that identifier to an explicit integer primary key and uses the integer as the FTS row ID.</p>
+<p>That distinction matters after <a href="https://www.sqlite.org/lang_vacuum.html">SQLite compacts a database</a>. An implicit row ID can change. The migration and triggers keep the mapping stable. Our median delete time for 100 messages fell from 529 ms to 1.74 ms across five rolled-back transactions.</p>
+<p>A useful regression check is to delete a middle conversation, compact the database, edit a surviving message and then search for its old and new wording. A fast search that returns a deleted line still fails the user.</p>
+</div>
+    </article>
+    <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/streaming-markdown-swift/">
+    <span class="category">Engineering</span>
+    <span class="title">How to bound memory when streaming Markdown in Swift</span>
+    <span class="time">3 min read</span>
+    <span aria-hidden="true">→</span>
+  </a>
+<a class="post-link" href="/flare-releases/blog/floating-chatgpt-mac/">
+    <span class="category">Mac guide</span>
+    <span class="title">How to keep an AI chat in view on your Mac</span>
+    <span class="time">2 min read</span>
+    <span aria-hidden="true">→</span>
+  </a></section></main>
+  <footer><a href="/flare-releases/">Flare for Mac</a><a href="https://aayush.art/">Aayush Pokharel</a></footer>
+</body>
+</html>
