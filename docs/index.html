@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="only light">
     <title>Flare for Mac — AI chat, voice and interactive widgets</title>
-    <meta name="description" content="Control Music, check off reminders and run Shortcuts from a floating AI chat on your Mac. Use voice, remember preferences locally and connect an MCP server.">
+    <meta name="description" content="A floating AI chat for Mac. Ask about your watchlist, play music, queue a follow-up and copy the answer. Use voice, local memory and 112 interactive widget templates.">
     <link rel="canonical" href="https://aayush9029.github.io/flare-releases/">
     <meta property="og:url" content="https://aayush9029.github.io/flare-releases/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Flare for Mac">
-    <meta property="og:description" content="Play music, check off reminders and run Shortcuts without leaving your conversation.">
+    <meta property="og:description" content="Check your watchlist, put on music and copy a quick brief for the team. All in one floating Mac chat.">
     <meta property="og:image" content="https://aayush9029.github.io/flare-releases/media/afterimage.jpg">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="840">
-    <meta property="og:image:alt" content="Flare’s rainbow bolt and a voice conversation about a snowy landscape">
+    <meta property="og:image:alt" content="Flare for Mac showing a sample Bitcoin chart and Apple and Nvidia watchlist in chat">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/flare-releases/assets/afterimage.png">
     <link rel="apple-touch-icon" href="/flare-releases/assets/afterimage.png">
@@ -31,15 +31,15 @@
         "softwareVersion": "0.8.0",
         "image": "https://aayush9029.github.io/flare-releases/assets/afterimage.png",
         "screenshot": "https://aayush9029.github.io/flare-releases/media/hero.webp",
-        "featureList": ["Interactive chat widgets", "Native Mac controls", "MCP client", "On-device memory search", "OpenAI Realtime voice", "Manual app text sharing with @", "Audio-reactive Metal orb", "Screenshot questions", "Reasoning controls", "Message queue", "Local history search", "Local model support"],
+        "featureList": ["112 widget templates", "Stock and crypto charts", "Queued follow-ups", "Native Mac controls", "MCP client", "On-device memory search", "OpenAI Realtime voice", "Manual app text sharing with @", "Audio-reactive Metal orb", "Screenshot questions", "Reasoning controls", "Message queue", "Local history search", "Local model support"],
         "author": { "@type": "Person", "name": "Aayush Pokharel", "url": "https://aayush.art/" },
         "url": "https://aayush9029.github.io/flare-releases/",
         "downloadUrl": "https://github.com/Aayush9029/flare-releases/releases/latest",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
-    <script type="module" crossorigin src="/flare-releases/assets/index-Czylonb1.js"></script>
-    <link rel="stylesheet" crossorigin href="/flare-releases/assets/index-Dew_SIEP.css">
+    <script type="module" crossorigin src="/flare-releases/assets/index--wdGtC6H.js"></script>
+    <link rel="stylesheet" crossorigin href="/flare-releases/assets/index-fqtRYASd.css">
   </head>
   <body id="top">
     <header>
@@ -59,8 +59,8 @@
     <main>
       <div class="hero">
         <section class="intro">
-          <h1>Your Mac,<br>on command.</h1>
-          <p>Press <span class="keys" role="img" aria-label="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> for a floating AI chat. Play music, move a meeting or check off reminders without switching apps.</p>
+          <h1>Chat with<br> your Mac.</h1>
+          <p>Press <span class="keys" role="img" aria-label="Shift Command Space"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd></span> to open Flare over any app. Check Bitcoin and your stocks, start your music and copy a one-line brief for the team.</p>
           <div class="install">
             <a id="download" class="download" href="https://github.com/Aayush9029/flare-releases/releases/latest/download/Flare-0.8.0.dmg">
               <svg viewBox="0 0 384 512" width="18" height="24" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -84,15 +84,16 @@
             <span role="status" id="copy-status"></span>
           </div>
         </section>
-        <div class="wallpaper">
-          <div class="window player">
-            <video width="840" height="1300" aria-label="Flare playing Afterglow and showing the Malibu forecast"
-              autoplay muted loop playsinline disablepictureinpicture preload="none"
-              poster="/flare-releases/media/hero.webp" data-src="/flare-releases/media/hero.mp4"></video>
-            <button type="button" id="playback" aria-label="Pause the Music demo" hidden></button>
-            <a class="forecast" href="https://open-meteo.com/" aria-label="Open the weather source, Open-Meteo"></a>
+        <figure class="story">
+          <div class="wallpaper">
+            <div class="window conversation">
+              <video width="880" height="1272" aria-label="Flare shows Bitcoin, Apple and Nvidia, resumes Music, then answers a queued request with a team update that gets copied."
+                autoplay muted loop playsinline disablepictureinpicture preload="none"
+                poster="/flare-releases/media/hero.webp" data-src="/flare-releases/media/hero.mp4"></video>
+            </div>
           </div>
-        </div>
+          <figcaption>Recorded in Flare with sample market data.</figcaption>
+        </figure>
       </div>
       <section class="providers" aria-label="Model providers">
         <ul>
@@ -105,47 +106,59 @@
         </ul>
       </section>
       <section id="features" class="chapter">
-        <h2>Controls in the conversation.</h2>
-        <p>Ask once, then use the buttons, checkboxes and sliders in the reply. <a href="/flare-releases/blog/mac-widgets-mcp/">Try a few examples</a>.</p>
+        <h2>Press play in the reply.</h2>
+        <p>Use the controls Flare brings into your chat. <a href="/flare-releases/blog/mac-widgets-mcp/">See what to ask</a>.</p>
         <div class="scenes">
+          <article>
+            <div class="stage listening">
+              <div class="window player">
+                <video width="840" height="1292" aria-label="Pausing and resuming Afterimage in Music above a three-song queue"
+                  autoplay muted loop playsinline disablepictureinpicture preload="none"
+                  poster="/flare-releases/media/music.webp" data-src="/flare-releases/media/music.mp4"></video>
+                <button type="button" id="playback" aria-label="Pause the Music demo" hidden></button>
+              </div>
+            </div>
+            <h3>Keep the music going</h3>
+            <p>Ask Flare to resume Music. Try the play button here to see how the player responds.</p>
+          </article>
           <article>
             <div class="stage sound">
               <div class="window">
-                <video width="840" height="1208" aria-label="Changing volume, switching appearance and keeping a Mac awake for 30 minutes"
-              autoplay muted loop playsinline disablepictureinpicture preload="none"
-              poster="/flare-releases/media/controls.webp" data-src="/flare-releases/media/controls.mp4"></video>
+                <video width="840" height="1208" aria-label="Changing the volume, switching appearance and keeping a Mac awake for 30 minutes"
+                  autoplay muted loop playsinline disablepictureinpicture preload="none"
+                  poster="/flare-releases/media/controls.webp" data-src="/flare-releases/media/controls.mp4"></video>
               </div>
             </div>
-            <h3>Set up your Mac</h3>
-            <p>Drag the volume slider, switch to dark mode or keep your Mac awake through a presentation.</p>
-          </article>
-          <article>
-            <div class="stage trip">
-              <div class="window">
-                <video width="840" height="1104" aria-label="Checking off two weekend reminders and counting packed bags"
-              autoplay muted loop playsinline disablepictureinpicture preload="none"
-              poster="/flare-releases/media/trip.webp" data-src="/flare-releases/media/trip.mp4"></video>
-              </div>
-            </div>
-            <h3>Get ready for a trip</h3>
-            <p>Check off real Apple Reminders and keep a count of packed bags in the same reply.</p>
+            <h3>Set up your workspace</h3>
+            <p>Drag the volume slider, change the appearance or keep your Mac awake for a presentation.</p>
           </article>
           <article>
             <div class="stage tools">
               <div class="window">
-                <video width="840" height="984" aria-label="A Studio MCP button turns on the lights, then Flare previews a Mac shortcut"
-              autoplay muted loop playsinline disablepictureinpicture preload="none"
-              poster="/flare-releases/media/tools.webp" data-src="/flare-releases/media/tools.mp4"></video>
+                <video width="840" height="1032" aria-label="An MCP server receives brightness changes for two different studio lights"
+                  autoplay muted loop playsinline disablepictureinpicture preload="none"
+                  poster="/flare-releases/media/tools.webp" data-src="/flare-releases/media/tools.mp4"></video>
               </div>
             </div>
-            <h3>Connect your tools</h3>
-            <p>Put Shortcuts next to buttons from an MCP server. Enabled servers can act immediately, including writes.</p>
+            <h3>Dim the studio lights</h3>
+            <p>Connect a lighting tool through MCP. Choose a lamp and drag its slider. Flare sends the new brightness when you let go.</p>
+          </article>
+          <article>
+            <div class="stage trip">
+              <div class="window">
+                <video width="840" height="1100" aria-label="Checking off weekend plans and counting packed bags in a Flare chat"
+                  autoplay muted loop playsinline disablepictureinpicture preload="none"
+                  poster="/flare-releases/media/trip.webp" data-src="/flare-releases/media/trip.mp4"></video>
+              </div>
+            </div>
+            <h3>Get ready for a trip</h3>
+            <p>Turn a packing list into a checklist and count your bags as you go. You can also ask Flare to check off tasks in Apple Reminders.</p>
           </article>
         </div>
       </section>
       <section id="widgets" class="chapter gallery">
-        <h2>Find your widget.</h2>
-        <p>Flare can turn a plan, a calculation or a tool result into a widget as the answer streams in.</p>
+        <h2>Explore the widgets.</h2>
+        <p>Flare can choose from 112 layouts as it answers. Bring your own numbers or ask a connected tool for fresh data.</p>
         <div class="picker" role="group" aria-label="Browse widgets by category"></div>
         <div class="samples" data-path="/flare-releases/media/widgets/" aria-live="polite"></div>
       </section>
@@ -153,8 +166,8 @@
         <h2>How do you take your coffee?</h2>
         <p>Tell Flare once. It can find that preference in a new chat, even with a different model. <a href="/flare-releases/blog/memory-on-mac/">Manage your memories</a> on your Mac.</p>
         <div class="memory-stage">
-          <div class="window">
-            <video width="840" height="1300" aria-label="Reviewing and saving an oat cappuccino as a coffee order in chat"
+          <div class="window remember">
+            <video width="840" height="1004" aria-label="Reviewing and saving an oat cappuccino as a coffee order in chat"
               autoplay muted loop playsinline disablepictureinpicture preload="none"
               poster="/flare-releases/media/remember.webp" data-src="/flare-releases/media/remember.mp4"></video>
           </div>
@@ -184,25 +197,25 @@
           <article>
             <div class="stage compose">
               <div class="window">
-                <video width="840" height="1300" aria-label="Opening the model picker and reasoning slider, then reviewing a Notes attachment"
-              autoplay muted loop playsinline disablepictureinpicture preload="none"
-              poster="/flare-releases/media/composer.webp" data-src="/flare-releases/media/composer.mp4"></video>
+                <video width="840" height="1256" aria-label="Choosing a model and adjusting reasoning for a draft with a Notes attachment"
+                  autoplay muted loop playsinline disablepictureinpicture preload="none"
+                  poster="/flare-releases/media/composer.webp" data-src="/flare-releases/media/composer.mp4"></video>
               </div>
             </div>
             <h3>Choose what to share</h3>
-            <p>Type @ to attach text from an open app. Read the snapshot before you send it, or drop a screenshot into the chat.</p>
+            <p>Type @ to bring in your meeting notes. Review the text, choose a model and adjust how long it thinks.</p>
             <a class="more" href="/flare-releases/blog/app-context-mac/">Share an app <span aria-hidden="true">→</span></a>
           </article>
           <article>
             <div class="stage stream">
               <div class="window">
-                <video width="960" height="1300" aria-label="An answer about the history of sailing ships appearing word by word"
-              autoplay muted loop playsinline disablepictureinpicture preload="none"
-              poster="/flare-releases/media/stream.webp" data-src="/flare-releases/media/stream.mp4"></video>
+                <video width="960" height="1256" aria-label="Turning meeting notes into a recap, then queuing a shorter version while the first answer streams"
+                  autoplay muted loop playsinline disablepictureinpicture preload="none"
+                  poster="/flare-releases/media/stream.webp" data-src="/flare-releases/media/stream.mp4"></video>
               </div>
             </div>
             <h3>Ask the next question</h3>
-            <p>Read as the answer arrives. Press Return to line up a follow-up, then search past conversations with Command–K.</p>
+            <p>Ask for a meeting recap, then type “Shorter, please.” Press Return while Flare is writing to queue your next message.</p>
             <a class="more" href="/flare-releases/blog/streaming-recovery/">How the queue works <span aria-hidden="true">→</span></a>
           </article>
         </div>
