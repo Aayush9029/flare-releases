@@ -12,4 +12,10 @@ brew install --cask aayush9029/tap/flare
 
 Choose a provider in Settings and connect your own account or compatible local endpoint. Your provider may charge for usage.
 
+Flare checks for signed updates automatically. If you use build 77 or earlier, install the latest disk image once to enable updates.
+
+Flare can save preferences and working notes locally and share relevant facts or the notes file with your selected provider. Manage them in **Settings → Memory**.
+
+**Settings → General → Share tool and widget usage** controls whether PostHog receives tool names and widget types. Flare always counts launches and chat window openings with app version, macOS version and processor type. Analytics exclude conversations, tool inputs and results.
+
 This repository hosts the website and signed, notarized Mac releases. Please leave private conversations and credentials out of issue reports.

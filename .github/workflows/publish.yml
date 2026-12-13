@@ -21,23 +21,75 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate and publish the disk image
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Validate the disk image and signed Sparkle feed
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME#delivery/}"
-          [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$ ]]
+          [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)\+([1-9][0-9]*)$ ]]
           version="${BASH_REMATCH[1]}"
           build="${BASH_REMATCH[2]}"
           file="Flare-$version.dmg"
           codesign --verify --strict -R='anchor apple generic and certificate leaf[subject.OU] = "6Q29HJZ4AG"' "$file"
           xcrun stapler validate "$file"
           spctl --assess --type open --context context:primary-signature -vv "$file"
+          swift - "$version" "$build" "$file" <<'SWIFT'
+          import CryptoKit
+          import Foundation
+
+          let version = CommandLine.arguments[1], build = CommandLine.arguments[2], file = CommandLine.arguments[3]
+          let url = "https://github.com/Aayush9029/flare-releases/releases/download/v\(version)%2B\(build)/\(file)"
+          let publicKey = Data(base64Encoded: "z9NQQxGcmPubd6TiOmylJAeqBNzxeTalMSyghws+2xc=")!
+          let key = try Curve25519.Signing.PublicKey(rawRepresentation: publicKey)
+          let feed = try String(contentsOfFile: "appcast.xml", encoding: .utf8)
+          guard let footer = feed.firstMatch(of: #/<!-- sparkle-signatures:\nedSignature: ([A-Za-z0-9+/]+==)\nlength: ([0-9]+)\n-->\n\z/#),
+                let signature = Data(base64Encoded: String(footer.1)) else {
+              print("Missing signed appcast footer.")
+              exit(1)
+          }
+          let xml = Data(feed[..<footer.range.lowerBound].utf8)
+          guard xml.count == Int(footer.2), key.isValidSignature(signature, for: xml) else {
+              print("Invalid Sparkle feed signature.")
+              exit(1)
+          }
+          let document = try XMLDocument(data: xml, options: .nodeLoadExternalEntitiesNever)
+          let items = try document.nodes(forXPath: "/rss/channel/item")
+          let image = try Data(contentsOf: URL(fileURLWithPath: file), options: .mappedIfSafe)
+          guard items.count == 1, let item = items.first as? XMLElement,
+                item.elements(forName: "sparkle:version").first?.stringValue == build,
+                item.elements(forName: "sparkle:shortVersionString").first?.stringValue == version,
+                item.elements(forName: "sparkle:minimumSystemVersion").first?.stringValue == "26.0.0",
+                let archive = item.elements(forName: "enclosure").first,
+                archive.attribute(forName: "url")?.stringValue == url,
+                archive.attribute(forName: "length")?.stringValue == String(image.count),
+                let encoded = archive.attribute(forName: "sparkle:edSignature")?.stringValue,
+                let imageSignature = Data(base64Encoded: encoded),
+                key.isValidSignature(imageSignature, for: image) else {
+              print("The Sparkle update does not match the release.")
+              exit(1)
+          }
+          SWIFT
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "BUILD=$build" >> "$GITHUB_ENV"
+
+      - name: Verify both uploads before publishing the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION+$BUILD"
+          file="Flare-$VERSION.dmg"
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          [[ "$latest" =~ \+([1-9][0-9]*)$ ]]
+          if (( BUILD <= BASH_REMATCH[1] )) && [[ "$tag" != "$latest" ]]; then
+            echo "::error::Refusing to replace $latest with $tag."
+            exit 1
+          fi
           digest="$(shasum -a 256 "$file" | cut -d ' ' -f 1)"
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          feed_digest="$(shasum -a 256 appcast.xml | cut -d ' ' -f 1)"
+          if ! gh release view "$tag" --json isDraft >/dev/null; then
             {
-              echo "[Download Flare $version for Mac](https://github.com/$GITHUB_REPOSITORY/releases/download/v$version%2B$build/$file) · macOS 26 or later · Apple silicon and Intel"
+              echo "[Download Flare $VERSION for Mac](https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION%2B$BUILD/$file) · macOS 26 or later · Apple silicon and Intel"
               echo
               echo "Drag Flare to Applications. Press **⇧⌘Space** to open a chat from any app."
               echo
@@ -45,8 +97,24 @@ jobs:
               echo
               echo "SHA-256  $digest"
             } > "$RUNNER_TEMP/notes.md"
-            gh release create "$tag" "$file" --repo "$GITHUB_REPOSITORY" --target main \
-              --title "Flare $version ($build)" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" --draft --target main \
+              --title "Flare $VERSION ($BUILD)" --notes-file "$RUNNER_TEMP/notes.md"
           fi
-          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[0].digest')" = "sha256:$digest"
+          draft="$(gh release view "$tag" --json isDraft --jq .isDraft)"
+          if [[ "$draft" == true ]]; then
+            gh release upload "$tag" "$file" appcast.xml --clobber
+          fi
+          verify_assets() {
+            gh release view "$tag" --json assets | jq -e \
+              --arg file "$file" --arg dmg "sha256:$digest" --arg feed "sha256:$feed_digest" \
+              '.assets | length == 2 and all(.state == "uploaded") and
+               any(.name == $file and .digest == $dmg) and
+               any(.name == "appcast.xml" and .digest == $feed)' >/dev/null
+          }
+          verify_assets
+          if [[ "$draft" == true ]]; then
+            gh release edit "$tag" --draft=false --latest
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$tag"
+          verify_assets
           gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
