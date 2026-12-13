@@ -30,12 +30,14 @@
   </header>
   <main>
     <article>
-      <div class="meta">Mac guide · 3 min read</div>
+      <div class="meta">Mac guide · 4 min read</div>
       <h1>How to control your Mac from a Flare chat</h1>
       <p class="lead">Start with Music, try a reminder, then connect a shortcut or an MCP server. The same conversation can hold a player, a checklist and a set of buttons.</p>
       <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
       <div class="body"><p>Press <strong>Shift–Command–Space</strong> and ask “What’s playing in Music?” Try <strong>Pause</strong> on the player that appears. The button changes to <strong>Play</strong>. Click again to resume the track.</p>
 <p><img src="../../media/music.webp" alt="Music playback with three tracks in a sample queue" /></p>
+<h2>Can I play a YouTube video?</h2>
+<p>Ask “Play Apple’s Bring widgets to life talk on YouTube.” Flare can search by title or take a link. Click the cover to open the original video. With <a href="https://mpv.io/">mpv</a> and <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> installed, you can pause and resume from chat. Homebrew users can install both with <code>brew install mpv yt-dlp</code>. If the video needs a sign-in, choose <strong>Open</strong> on the card.</p>
 <h2>Can I check Bitcoin and my stocks?</h2>
 <p>Try “Check Bitcoin, Apple and Nvidia. Show the latest prices and daily changes.” Use a model with web search or connect a market data tool. Ask for the quote time and source if you need a current price. The numbers in this example are illustrative.</p>
 <p><img src="../../media/hero.webp" alt="A sample Bitcoin quote and watchlist with price charts for Apple and Nvidia" /></p>
@@ -45,6 +47,9 @@
 <p>Try “Show volume, appearance and Keep Awake.” Drag the volume slider or pick a duration to keep your Mac awake. Flare refreshes these controls when you return to them.</p>
 <p><video width="840" height="1208" muted autoplay loop playsinline disablepictureinpicture preload="none" poster="../../media/controls.webp" data-src="../../media/controls.mp4" aria-label="Changing volume, appearance and Keep Awake in one reply"></video></p>
 <p>You can also draw a travel timeline or a daily steps chart from figures you supply. For changing data, ask Flare to fetch it from a connected service first. A chart of the numbers you typed will keep those numbers.</p>
+<h2>Can I make my own widget controls?</h2>
+<p>Try “Make a release note form with a button that copies the summary to my clipboard.” Flare can connect the button to an existing tool. For a custom workflow, ask it to write a reusable Bash, AppleScript or JavaScript for Automation file. You can ask it to list, read, edit, run or delete your scripts later.</p>
+<p>Review the code and its arguments. <strong>Scripts run with your Mac account’s permissions.</strong> The review shows whether the result goes to your model. A button can reuse a reviewed script with the current form values. Changing the file disconnects existing controls until you ask Flare to reconnect them.</p>
 <h2>How do I add a shortcut?</h2>
 <p>Create a shortcut in Apple Shortcuts. Give it a distinct name, such as “Deep Work.” In Flare, ask “Give me buttons for my Deep Work shortcut and for playing Music.” Click <strong>Deep Work</strong> and check the shortcut name before running it.</p>
 <h2>How do I connect an MCP server?</h2>
