@@ -2,7 +2,6 @@
   display: block;
   position: relative;
   overflow: hidden;
-  background: #cadfff;
   pointer-events: none;
 }
 .clip-preview {
@@ -10,14 +9,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: scale(1.1);
-  filter: blur(7px);
-  opacity: .92;
-}
-.clip-preview.full {
-  transform: none;
-  filter: none;
-  opacity: 1;
 }
 .clip video {
   position: relative;
@@ -27,8 +18,6 @@
   opacity: 0;
 }
 .clip video.painted { opacity: 1 }
-.clip:has(> video.painted) .clip-preview { visibility: hidden }
 @media (prefers-reduced-motion: no-preference) {
   .clip video.painted { transition: opacity 180ms ease-out }
-  .clip:has(> video.painted) .clip-preview { transition: visibility 0s 200ms }
 }
