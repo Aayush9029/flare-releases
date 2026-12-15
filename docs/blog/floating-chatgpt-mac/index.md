@@ -23,7 +23,7 @@ Click the photo, try the adjustment, and look back at the response. The editor n
 
 ## Which shortcut gets you back?
 
-- ⌘K searches saved chats. A word from the middle of an answer can be enough.
+- ⌘/ searches saved chats. A word from the middle of an answer can be enough.
 - Esc closes the model picker, chat search or a reasoning summary. The panel stays up.
 - ⇧⌘Space toggles the entire panel. You can also choose **Toggle Flare** from the menu bar.
 

@@ -4,7 +4,7 @@ On a test history of 20,000 Flare messages, adding short prefix indexes cut the 
 
 [Flare](https://aayush9029.github.io/flare-releases/blog/sqlite-fts5-prefix-search/) · Aayush Pokharel · 2026-12-12
 
-Open [Flare](https://aayush9029.github.io/flare-releases/), press ⌘K and type one letter. That first letter can be the most expensive query you send. By the time you finish typing a distinctive word, a conventional full-text index already has an excellent idea of which messages might match.
+Open [Flare](https://aayush9029.github.io/flare-releases/), press ⌘/ and type one letter. That first letter can be the most expensive query you send. By the time you finish typing a distinctive word, a conventional full-text index already has an excellent idea of which messages might match.
 
 In our test vocabulary, almost every distinct term started with the same letter. A search for `w*` therefore made a useful worst case. A benchmark that only sent complete words would have missed the pause.
 

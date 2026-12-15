@@ -20,7 +20,7 @@ Drag to rotate, scroll or pinch to zoom, and use **Explore** to select a label t
 
 The graph includes up to 24 saved facts. It begins with the fact you opened, adds up to ten close matches when a vector is available, then fills the remaining spaces with recently updated entries. An unconnected dot may be there simply because you edited it yesterday.
 
-The graph leaves out working notes and chat history. If you recall a conversation but can’t find a matching fact, use ⌘K to search your messages. The model might never have saved that detail.
+The graph leaves out working notes and chat history. If you recall a conversation but can’t find a matching fact, use ⌘/ to search your messages. The model might never have saved that detail.
 
 Selecting a dot changes the focus within that group. To build a different group, return to **Memories**, find the fact you want in the list and open it from there.
 

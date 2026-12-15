@@ -52,7 +52,7 @@
       <div class="lead"><p>On a test history of 20,000 Flare messages, adding short prefix indexes cut the median one-letter search from 538 ms to 48 ms. The larger index cost us disk space.</p>
 </div>
       <p class="byline"><a rel="author" href="https://aayush.art/">Aayush Pokharel</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
-      <div class="body"><p>Open <a href="../../">Flare</a>, press <span class="keys" role="img" aria-label="Command K" title="Command K"><kbd>⌘</kbd><kbd>K</kbd></span> and type one letter. That first letter can be the most expensive query you send. By the time you finish typing a distinctive word, a conventional full-text index already has an excellent idea of which messages might match.</p>
+      <div class="body"><p>Open <a href="../../">Flare</a>, press <span class="keys" role="img" aria-label="Command Slash" title="Command Slash"><kbd>⌘</kbd><kbd>/</kbd></span> and type one letter. That first letter can be the most expensive query you send. By the time you finish typing a distinctive word, a conventional full-text index already has an excellent idea of which messages might match.</p>
 <p>In our test vocabulary, almost every distinct term started with the same letter. A search for <code>w*</code> therefore made a useful worst case. A benchmark that only sent complete words would have missed the pause.</p>
 <h2>Index the part people type first</h2>
 <p>SQLite’s <a href="https://www.sqlite.org/fts5.html#prefix_indexes">FTS5 prefix indexes</a> store an extra index for each configured prefix length. We added <code>prefix = '1 2 3'</code> to the search table. The query still quotes each search term and puts the asterisk outside the quotes.</p>

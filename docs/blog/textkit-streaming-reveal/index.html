@@ -69,7 +69,7 @@
 <p>This keeps the animation out of the string. A new paragraph or a change in panel width can still reflow the answer, but changing the opacity of a word doesn’t change its width.</p>
 <h2>Why might the fade freeze until you scroll?</h2>
 <p>In Flare’s text view, TextKit draws fragments into separate layers. Marking the parent view for display can leave those layers showing an old frame. On each display tick, Flare finds the first unsettled region, converts the affected rectangle into each intersecting sublayer’s coordinates and marks those areas for display.</p>
-<p>The display link stops when the last range settles. Open a finished reply from <span class="keys" role="img" aria-label="Command K" title="Command K"><kbd>⌘</kbd><kbd>K</kbd></span> and the words are already there. Flare also skips the effect when it creates a text view with Reduce Motion on.</p>
+<p>The display link stops when the last range settles. Open a finished reply from <span class="keys" role="img" aria-label="Command Slash" title="Command Slash"><kbd>⌘</kbd><kbd>/</kbd></span> and the words are already there. Flare also skips the effect when it creates a text view with Reduce Motion on.</p>
 </div>
     </article>
     <section><h2>Keep reading</h2><a class="post-link" href="/flare-releases/blog/swiftui-chat-scroll-performance/">

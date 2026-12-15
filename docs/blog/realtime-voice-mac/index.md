@@ -11,7 +11,7 @@ You can start with a photo, type one question and ask the next one out loud. Fla
 ## How do I start a voice chat?
 
 1. Open [Flare for Mac](https://aayush9029.github.io/flare-releases/) and press ⌥⌘, to open Providers. Select **OpenAI**, enter your API key and click **Verify & Save**. OpenAI [bills API use separately from a ChatGPT subscription](https://help.openai.com/en/articles/8156019-how-can-i-move-my-chatgpt-subscription-to-the-api).
-2. Return to the chat. Press ⌘K to find a conversation or ⌘N to start one. If a reply is still streaming, let it finish first.
+2. Return to the chat. Press ⌘/ to find a conversation or ⌘N to start one. If a reply is still streaming, let it finish first.
 3. Press ⇧⌘V or click the colored circle beside Send. Allow microphone access when macOS asks. Start speaking when the chat shows **Listening**.
 
 Flare uses [GPT-Realtime-2.1](https://developers.openai.com/api/docs/models/gpt-realtime-2.1) for voice. You can interrupt an answer by speaking again. Try a short follow-up like “Just give me the next step.”
@@ -36,6 +36,6 @@ Hiding the chat leaves the microphone active unless you mute it. Opening a diffe
 
 ## Where is the transcript saved?
 
-OpenAI receives microphone audio during the call and recent context from the thread. Flare stores the text transcript with your other messages on this Mac. It saves no audio recordings. To find a phrase later, press ⌘K and search for it.
+OpenAI receives microphone audio during the call and recent context from the thread. Flare stores the text transcript with your other messages on this Mac. It saves no audio recordings. To find a phrase later, press ⌘/ and search for it.
 
 If the microphone permission was declined, open **System Settings → Privacy & Security → Microphone**, allow Flare and try again. If the voice circle is missing, check that OpenAI is selected and a text answer has finished.

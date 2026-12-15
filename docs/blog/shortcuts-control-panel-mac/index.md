@@ -20,6 +20,6 @@ Choose **Deep work** and check the shortcut name in the review before running it
 
 ## What if I need more than four buttons?
 
-Group them by when you use them. A writing panel might have Music and a new note. A separate meeting panel could run shortcuts that open your agenda and set up the room. You can find either conversation with ⌘K.
+Group them by when you use them. A writing panel might have Music and a new note. A separate meeting panel could run shortcuts that open your agenda and set up the room. You can find either conversation with ⌘/.
 
 If a button is missing after you reopen an older chat, ask Flare to build the panel again. It can save the displayed card with the conversation while keeping the details needed to run its actions in memory.

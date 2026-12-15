@@ -1,6 +1,6 @@
 # Flare keyboard shortcuts for Mac
 
-Press ⇧⌘Space to toggle Flare from any app. With the chat focused, press ⌘/ to find a command, ⌘E for reasoning or ⌘U for the queue.
+Press ⇧⌘Space to toggle Flare from any app. With the chat focused, press ⌘K to find a command, ⌘E for reasoning or ⌘U for the queue.
 
 [Flare](https://aayush9029.github.io/flare-releases/blog/keyboard-shortcuts-mac/) · Aayush Pokharel · 2026-12-12
 
@@ -14,9 +14,9 @@ Click inside Flare to use the chat shortcuts below. ⌘ means Command, ⌥ means
 
 | Action | Shortcut |
 | --- | --- |
-| Search available commands | ⌘/ |
+| Browse commands | ⌘K |
 | New chat | ⌘N |
-| Search saved chats | ⌘K |
+| Search chats | ⌘/ |
 | Focus the message field | ⌘L |
 | Send or queue a message | ↩ |
 | Insert a line break | ⇧↩ |
@@ -45,7 +45,7 @@ Type @ at a word boundary. In an email address, it stays part of your text. [Rea
 | Next model | ⌥⌘↓ |
 | Previous provider | ⌥⌘← |
 | Next provider | ⌥⌘→ |
-| Open the reasoning slider | ⌘E |
+| Adjust reasoning | ⌘E |
 | Decrease effort | ⌘[ |
 | Increase effort | ⌘] |
 | Switch Standard and Pro when supported | ⇧⌘P |

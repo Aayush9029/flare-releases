@@ -65,7 +65,7 @@
 <p>Drag to rotate, scroll or pinch to zoom, and use <strong>Explore</strong> to select a label that’s hard to reach. <strong>Reset view</strong> returns to the first memory and restores the original zoom.</p>
 <h2>Why are some entries missing?</h2>
 <p>The graph includes up to 24 saved facts. It begins with the fact you opened, adds up to ten close matches when a vector is available, then fills the remaining spaces with recently updated entries. An unconnected dot may be there simply because you edited it yesterday.</p>
-<p>The graph leaves out working notes and chat history. If you recall a conversation but can’t find a matching fact, use <span class="keys" role="img" aria-label="Command K" title="Command K"><kbd>⌘</kbd><kbd>K</kbd></span> to search your messages. The model might never have saved that detail.</p>
+<p>The graph leaves out working notes and chat history. If you recall a conversation but can’t find a matching fact, use <span class="keys" role="img" aria-label="Command Slash" title="Command Slash"><kbd>⌘</kbd><kbd>/</kbd></span> to search your messages. The model might never have saved that detail.</p>
 <p>Selecting a dot changes the focus within that group. To build a different group, return to <strong>Memories</strong>, find the fact you want in the list and open it from there.</p>
 <h2>How does Flare decide which lines to draw?</h2>
 <p>Flare compares pairs that share a language, model revision and vector dimension. At 24 entries that’s at most 276 pairs. It keeps candidates with a cosine similarity of at least 0.48, considers the strongest first and caps each dot at four connections. A fifth candidate can disappear even when it cleared the threshold.</p>

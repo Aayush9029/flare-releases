@@ -28,7 +28,7 @@ If the detail is easier to see than describe, [attach a crop of the screen](http
 
 Press ⌘N to start a fresh chat. Choose a model and leave its [reasoning level](https://aayush9029.github.io/flare-releases/blog/reasoning-effort/) fixed. Send your first prompt. Start another chat before trying the second one so the earlier answer doesn’t give away the missing context.
 
-Compare the responses against a check you chose beforehand. Did the walking plan leave the buffer? Did the rewrite keep the date? Did the code explanation identify the failing step? Use ⌘K to bring either conversation back into view.
+Compare the responses against a check you chose beforehand. Did the walking plan leave the buffer? Did the rewrite keep the date? Did the code explanation identify the failing step? Use ⌘/ to bring either conversation back into view.
 
 ## When should I increase effort?
 

@@ -20,4 +20,4 @@ Clicking the selected star again clears that row. A blank row stays out of the a
 
 Try 3, 4, 5 and 4 for Cup B. It also averages 4.0. Read across the rows and the difference jumps out. Cup A wins on aroma and Cup B wins on sweetness. A tie on the headline number still leaves a useful choice.
 
-Add a short message with the beans, grind and brew time under each name. Search for the roaster with ⌘K next time you’re deciding what to buy. For a blind tasting, wait until you’ve finished scoring to add the names.
+Add a short message with the beans, grind and brew time under each name. Search for the roaster with ⌘/ next time you’re deciding what to buy. For a blind tasting, wait until you’ve finished scoring to add the names.

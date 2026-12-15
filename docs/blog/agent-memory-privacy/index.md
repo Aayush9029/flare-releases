@@ -32,4 +32,4 @@ If you [attach text from another app](https://aayush9029.github.io/flare-release
 
 Open **Settings → Memory** and search for “mornings.” Use the pencil to correct an entry or choose **Forget…** to remove it and its search entries. Open **… → Review working notes…** to inspect the separate file. Flare instructs the agent to forget a named fact or clear all working notes only when you ask.
 
-Forgetting a fact leaves earlier messages intact. Use ⌘K to find a conversation that mentioned it. Deleting a chat leaves saved facts in place, and neither action retracts information a provider already received.
+Forgetting a fact leaves earlier messages intact. Use ⌘/ to find a conversation that mentioned it. Deleting a chat leaves saved facts in place, and neither action retracts information a provider already received.

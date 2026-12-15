@@ -20,4 +20,4 @@ Control-click **+** to **Mark as finished** or **Reset progress**. These changes
 
 Divide the last page you finished by the number of pages in your edition and multiply by 100. Page 213 of 300 is 71%. If your edition has 30 pages of notes you’re skipping, decide whether to exclude those before you calculate.
 
-For a weekly reading group, add the meeting date and the last chapter everyone agreed to read. Press ⌘K and search the book title to pick the conversation up again.
+For a weekly reading group, add the meeting date and the last chapter everyone agreed to read. Press ⌘/ and search the book title to pick the conversation up again.

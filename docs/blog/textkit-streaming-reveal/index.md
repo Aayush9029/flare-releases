@@ -28,4 +28,4 @@ This keeps the animation out of the string. A new paragraph or a change in panel
 
 In Flare’s text view, TextKit draws fragments into separate layers. Marking the parent view for display can leave those layers showing an old frame. On each display tick, Flare finds the first unsettled region, converts the affected rectangle into each intersecting sublayer’s coordinates and marks those areas for display.
 
-The display link stops when the last range settles. Open a finished reply from ⌘K and the words are already there. Flare also skips the effect when it creates a text view with Reduce Motion on.
+The display link stops when the last range settles. Open a finished reply from ⌘/ and the words are already there. Flare also skips the effect when it creates a text view with Reduce Motion on.

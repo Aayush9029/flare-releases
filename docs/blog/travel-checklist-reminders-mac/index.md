@@ -8,7 +8,7 @@ Keep packing ideas in a Flare checklist. Send the few things that need a due dat
 
 ## Which list am I editing?
 
-Ask for a **checklist in this chat** to get a list you can change in the conversation. Flare saves the checkmarks with that conversation. Press ⌘K and search for a distinctive phrase from the message, like “Ridge Trail,” to find it again.
+Ask for a **checklist in this chat** to get a list you can change in the conversation. Flare saves the checkmarks with that conversation. Press ⌘/ and search for a distinctive phrase from the message, like “Ridge Trail,” to find it again.
 
 ![Two of four tasks are done on the Ridge Trail list, with a rain jacket and a trailhead meeting still open](https://aayush9029.github.io/flare-releases/media/guides/ridge-trail-checklist.webp)
 

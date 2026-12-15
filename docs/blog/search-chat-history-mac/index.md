@@ -1,10 +1,10 @@
 # How to search your Flare chat history on Mac
 
-Press ⌘K to find an old question or answer on your Mac. A few letters from two words in the same message can narrow a long list of chats.
+Press ⌘/ to find an old question or answer on your Mac. A few letters from two words in the same message can narrow a long list of chats.
 
 [Flare](https://aayush9029.github.io/flare-releases/blog/search-chat-history-mac/) · Aayush Pokharel · 2026-12-13
 
-Open Flare with ⇧⌘Space and press ⌘K. Type a word from your question or the reply, use ↑ and ↓ to choose a conversation, then press ↩ to reopen it. Leave the field empty to browse recent chats.
+Open Flare with ⇧⌘Space and press ⌘/. Type a word from your question or the reply, use ↑ and ↓ to choose a conversation, then press ↩ to reopen it. Leave the field empty to browse recent chats.
 
 ![Flare’s Search chats window showing recent conversations about blue shadows, coffee near the ferry and print settings](https://aayush9029.github.io/flare-releases/media/search.webp)
 
